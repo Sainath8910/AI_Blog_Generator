@@ -207,6 +207,49 @@ class Blog(models.Model):
         return self.title
 
 
+class GenerationProgress(models.Model):
+    STATUS_CHOICES = [
+        ("running", "Running"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
+    ]
+
+    STAGE_CHOICES = [
+        ("starting", "Starting"),
+        ("writing", "Writing"),
+        ("images", "Generating images"),
+        ("saving", "Saving images"),
+        ("completed", "Completed"),
+        ("failed", "Failed"),
+    ]
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default="running",
+    )
+    stage = models.CharField(
+        max_length=20,
+        choices=STAGE_CHOICES,
+        default="starting",
+    )
+    percent = models.PositiveSmallIntegerField(default=5)
+    message = models.CharField(max_length=255, default="Preparing your brief...")
+    llm_model = models.CharField(max_length=120, blank=True)
+    image_model = models.CharField(max_length=120, blank=True)
+    paragraphs_generated = models.PositiveIntegerField(default=0)
+    images_generated = models.PositiveIntegerField(default=0)
+    images_total = models.PositiveIntegerField(default=0)
+    images_saved = models.PositiveIntegerField(default=0)
+    redirect_url = models.CharField(max_length=500, blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+
 class BlogChapter(models.Model):
 
     blog = models.ForeignKey(

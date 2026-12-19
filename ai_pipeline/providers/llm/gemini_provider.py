@@ -23,6 +23,8 @@ class GeminiProvider(GoogleProvider, LLMProvider):
     Gemini text generation provider.
     """
 
+    MODEL = CONTENT_MODEL
+
     @property
     def name(self) -> str:
         return "Gemini 2.5 Flash"
@@ -37,7 +39,7 @@ class GeminiProvider(GoogleProvider, LLMProvider):
 
         response = self.client.models.generate_content(
 
-            model=CONTENT_MODEL,
+            model=self.MODEL,
 
             contents=[
                 Content(

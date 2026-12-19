@@ -1,49 +1,53 @@
 <!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ blog.title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body>
+<body class="bg-slate-100 text-slate-900 [overflow-wrap:anywhere]">
 
-<h1>{{ blog.title }}</h1>
+<main class="mx-auto max-w-5xl space-y-8 px-4 py-6 sm:px-6 sm:py-10">
+<header class="rounded-2xl bg-white p-5 shadow sm:p-8">
+<h1 class="break-words text-3xl font-bold sm:text-4xl">{{ blog.title }}</h1>
 
-<p>{{ blog.description }}</p>
+<p class="mt-4 text-slate-600">{{ blog.description }}</p>
 
-<hr>
-
-<h2>Hero</h2>
+<h2 class="mt-8 text-2xl font-semibold">Hero</h2>
 
 <img
     src="{{ blog.hero.image.path }}"
     alt="{{ blog.hero.image.alt_text }}"
-    width="700"
+    class="mt-4 h-auto w-full rounded-xl object-cover"
 >
 
-<h3>{{ blog.hero.title }}</h3>
+<h3 class="mt-6 text-xl font-semibold">{{ blog.hero.title }}</h3>
 
-<h4>{{ blog.hero.subtitle }}</h4>
+<h4 class="mt-2 text-lg">{{ blog.hero.subtitle }}</h4>
 
-<p>{{ blog.hero.summary }}</p>
-
-<hr>
+<p class="mt-4 text-slate-600">{{ blog.hero.summary }}</p>
+</header>
 
 {% for chapter in chapters %}
 
-<h2>{{ chapter.order }}. {{ chapter.title }}</h2>
+<section class="rounded-2xl bg-white p-5 shadow sm:p-8">
+<h2 class="text-2xl font-bold">{{ chapter.order }}. {{ chapter.title }}</h2>
 
 <img
     src="{{ chapter.image.path }}"
     alt="{{ chapter.image.alt_text }}"
-    width="600"
+    class="mt-4 h-auto w-full rounded-xl object-cover"
 >
 
 {% for paragraph in chapter.paragraphs %}
-<p>{{ paragraph }}</p>
+<p class="mt-4 leading-7 text-slate-700">{{ paragraph }}</p>
 {% endfor %}
 
 {% if chapter.bullet_points %}
-<ul>
+<ul class="mt-4 list-disc space-y-2 pl-6">
 {% for bullet in chapter.bullet_points %}
 <li>{{ bullet }}</li>
 {% endfor %}
@@ -51,7 +55,7 @@
 {% endif %}
 
 {% if chapter.numbered_steps %}
-<ol>
+<ol class="mt-4 list-decimal space-y-2 pl-6">
 {% for step in chapter.numbered_steps %}
 <li>
 <strong>{{ step.title }}</strong><br>
@@ -62,30 +66,31 @@
 {% endif %}
 
 {% if chapter.tips %}
-<h4>Tips</h4>
+<h4 class="mt-6 text-lg font-semibold">Tips</h4>
 
-<ul>
+<ul class="mt-2 list-disc space-y-2 pl-6">
 {% for tip in chapter.tips %}
 <li>{{ tip }}</li>
 {% endfor %}
 </ul>
 {% endif %}
 
-<hr>
-
+</section>
 {% endfor %}
 
-<h2>Conclusion</h2>
+<section class="rounded-2xl bg-white p-5 shadow sm:p-8">
+<h2 class="text-2xl font-bold">Conclusion</h2>
 
 {% for paragraph in blog.conclusion.paragraphs %}
-<p>{{ paragraph }}</p>
+<p class="mt-4 leading-7 text-slate-700">{{ paragraph }}</p>
 {% endfor %}
 
 <img
     src="{{ blog.conclusion.image.path }}"
     alt="{{ blog.conclusion.image.alt_text }}"
-    width="700"
+    class="mt-4 h-auto w-full rounded-xl object-cover"
 >
-
+</section>
+</main>
 </body>
 </html>

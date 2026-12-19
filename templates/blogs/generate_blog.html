@@ -10,6 +10,7 @@ Generate Blog | AI Blog Generator
         <form method="post" id="blogForm">
 
             {% csrf_token %}
+            <div id="formError" class="hidden mb-6 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm text-red-700 dark:border-red-900 dark:bg-red-950/30 dark:text-red-300" role="alert"></div>
 
             <!-- ================================================= -->
             <!-- Main Content -->
@@ -74,8 +75,12 @@ shadow-2xl">
                     </div>
 
                     <div class="relative
-    px-8
-    py-10
+    px-5
+    py-7
+
+    sm:px-8
+
+    sm:py-10
     lg:px-10
     lg:py-12">
 
@@ -237,7 +242,9 @@ shadow-2xl">
                             <div class="
             grid
 
-            grid-cols-2
+            grid-cols-1
+
+            sm:grid-cols-2
 
             lg:grid-cols-1
 
@@ -496,7 +503,7 @@ shadow-xl">
     dark:to-violet-500/10">
                     </div>
 
-                    <div class="relative p-8 lg:p-10">
+                    <div class="relative p-5 sm:p-8 lg:p-10">
 
                         <!-- Header -->
 
@@ -839,7 +846,7 @@ shadow-xl">
     blur-3xl">
                     </div>
 
-                    <div class="relative p-8 lg:p-10">
+                    <div class="relative p-5 sm:p-8 lg:p-10">
 
                         <!-- Header -->
 
@@ -1184,285 +1191,108 @@ shadow-xl">
         </form>
     </div>
 </div>
-<div id="loadingSkeleton" class="hidden max-w-6xl mx-auto">
-
-    <!-- Hero -->
-
-    <div class="rounded-[2rem] overflow-hidden
-
-    bg-gradient-to-br
-
-    from-blue-600
-
-    via-indigo-600
-
-    to-violet-700
-
-    text-white
-
-    shadow-2xl">
-
-        <div class="p-10">
-
-            <div class="
-            flex
-
-            items-center
-
-            gap-5">
-
-                <!-- Animated Icon -->
-
-                <div class="
-                relative
-
-                flex
-
-                h-16
-                w-16
-
-                items-center
-                justify-center
-
-                rounded-3xl
-
-                bg-white/10">
-
-                    <div class="
-                    absolute
-
-                    inset-0
-
-                    rounded-3xl
-
-                    border
-
-                    border-white/30
-
-                    animate-ping">
+<div id="loadingSkeleton" class="hidden max-w-5xl mx-auto space-y-5 sm:space-y-7">
+    <section class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-950 via-indigo-950 to-blue-900 p-5 text-white shadow-2xl sm:rounded-[2rem] sm:p-9">
+        <div class="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-blue-400/20 blur-3xl"></div>
+        <div class="relative">
+            <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
+                <div class="flex min-w-0 items-start gap-4">
+                    <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/15 bg-white/10 sm:h-14 sm:w-14">
+                        <i data-lucide="sparkles" class="h-6 w-6 animate-pulse sm:h-7 sm:w-7"></i>
                     </div>
-
-                    <i data-lucide="sparkles" class="
-                    relative
-
-                    w-8
-
-                    h-8
-
-                    animate-pulse">
-                    </i>
-
+                    <div class="min-w-0">
+                        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">Your article is in the works</p>
+                        <h2 class="mt-2 text-2xl font-bold tracking-tight sm:text-3xl">Creating your blog</h2>
+                        <p class="mt-2 max-w-xl text-sm leading-6 text-blue-100 sm:text-base">Follow each step as the article and its images come together.</p>
+                    </div>
                 </div>
+                <div class="flex items-center gap-2 self-start rounded-2xl border border-white/15 bg-white/10 px-4 py-2 sm:self-auto">
+                    <span class="relative flex h-2.5 w-2.5">
+                        <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75"></span>
+                        <span class="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-300"></span>
+                    </span>
+                    <span class="text-sm font-medium">Live progress</span>
+                </div>
+            </div>
 
+            <div class="mt-8 flex items-end justify-between gap-4">
                 <div>
-
-                    <h2 class="
-                    text-3xl
-
-                    font-bold">
-
-                        AI is creating your blog...
-
-                    </h2>
-
-                    <p class="
-                    mt-2
-
-                    text-blue-100">
-
-                        Sit back and relax while we generate your article.
-
-                    </p>
-
-                    <div
-                        class="mt-5 inline-flex items-center gap-3 bg-red-500/20 border border-red-400/30 text-white px-5 py-3 rounded-2xl backdrop-blur-md shadow-lg shadow-red-900/20">
-                        <i data-lucide="alert-triangle" class="w-6 h-6 text-red-300"></i>
-                        <span class="text-sm font-medium tracking-wide">CAUTION: Do not navigate away or refresh this
-                            page, or the blog generation will stop instantly.</span>
-                    </div>
-
+                    <p id="generationStatus" class="text-sm font-medium text-blue-100 sm:text-base" aria-live="polite">Preparing your brief...</p>
+                    <p class="mt-1 text-xs text-blue-200">Progress updates as each generation milestone completes.</p>
                 </div>
-
+                <p class="shrink-0 text-3xl font-bold tabular-nums sm:text-4xl"><span id="progressPercent">5</span><span class="text-xl text-blue-200">%</span></p>
             </div>
+            <div
+                id="progressTrack"
+                class="mt-4 h-3 overflow-hidden rounded-full bg-white/15"
+                role="progressbar"
+                aria-label="Blog generation progress"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="5">
+                <div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-cyan-300 via-sky-300 to-emerald-300 transition-[width] duration-700 ease-out" style="width: 5%"></div>
+            </div>
+        </div>
+    </section>
 
-            <!-- Progress -->
-
-            <div class="
-            mt-8
-
-            h-2
-
-            overflow-hidden
-
-            rounded-full
-
-            bg-white/20">
-
-                <div id="progressBar" class="
-                h-full
-
-                w-1/4
-
-                rounded-full
-
-                bg-white
-
-                animate-pulse">
+    <section class="grid gap-4 sm:grid-cols-2">
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-violet-700 dark:bg-violet-950/50 dark:text-violet-300"><i data-lucide="brain" class="h-5 w-5"></i></span>
+                <div class="min-w-0">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Writing model</p>
+                    <p id="llmModel" class="mt-1 truncate font-semibold text-slate-900 dark:text-white">Waiting for the text model...</p>
                 </div>
-
             </div>
-
+            <p id="paragraphCount" class="mt-4 text-sm text-slate-600 dark:text-slate-300">Article paragraphs will appear here when the draft is ready.</p>
         </div>
-
-    </div>
-
-    <!-- Timeline -->
-
-    <div class="
-    mt-8
-
-    rounded-[2rem]
-
-    border
-
-    border-slate-200
-
-    dark:border-slate-800
-
-    bg-white
-
-    dark:bg-slate-900
-
-    p-8">
-
-        <div id="generationSteps" class="space-y-6">
-
-            <div class="step active">
-
-                <i data-lucide="check-circle-2"
-                    class="w-5 h-5 text-emerald-400 inline-block -mt-1 mr-2"></i>Understanding your topic
-
+        <div class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+            <div class="flex items-center gap-3">
+                <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700 dark:bg-blue-950/50 dark:text-blue-300"><i data-lucide="image" class="h-5 w-5"></i></span>
+                <div class="min-w-0">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Image model</p>
+                    <p id="imageModel" class="mt-1 truncate font-semibold text-slate-900 dark:text-white">Waiting for image generation...</p>
+                </div>
             </div>
-
-            <div class="step">
-
-                <i data-lucide="loader-circle"
-                    class="w-5 h-5 text-blue-300 inline-block -mt-1 mr-2 animate-spin"></i>Creating blog outline
-
-            </div>
-
-            <div class="step">
-
-                <i data-lucide="loader-circle"
-                    class="w-5 h-5 text-blue-300 inline-block -mt-1 mr-2 animate-spin"></i>Writing chapters
-
-            </div>
-
-            <div class="step">
-
-                <i data-lucide="loader-circle"
-                    class="w-5 h-5 text-blue-300 inline-block -mt-1 mr-2 animate-spin"></i>Generating AI images
-
-            </div>
-
-            <div class="step">
-
-                <i data-lucide="loader-circle"
-                    class="w-5 h-5 text-blue-300 inline-block -mt-1 mr-2 animate-spin"></i>Optimizing SEO
-
-            </div>
-
-            <div class="step">
-
-                <i data-lucide="loader-circle"
-                    class="w-5 h-5 text-blue-300 inline-block -mt-1 mr-2 animate-spin"></i>Finalizing blog
-
-            </div>
-
+            <p id="imageCount" class="mt-4 text-sm text-slate-600 dark:text-slate-300">0 of 0 images generated</p>
         </div>
+    </section>
 
-    </div>
-
-    <!-- Live Status -->
-
-    <div class="
-    mt-8
-
-    rounded-2xl
-
-    bg-blue-50
-
-    dark:bg-blue-900/20
-
-    border
-
-    border-blue-200
-
-    dark:border-blue-800
-
-    p-5">
-
-        <div class="
-        flex
-
-        items-center
-
-        gap-3">
-
-            <i data-lucide="bot" class="
-            w-6
-
-            h-6
-
-            text-blue-600">
-            </i>
-
-            <span id="generationStatus" class="font-medium">
-
-                Understanding your prompt...
-
-            </span>
-
+    <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-7">
+        <div class="mb-5 flex items-center justify-between gap-4">
+            <div>
+                <h3 class="font-bold text-slate-900 dark:text-white">Generation steps</h3>
+                <p class="mt-1 text-sm text-slate-500 dark:text-slate-400">A live view of the work in progress</p>
+            </div>
+            <i data-lucide="activity" class="h-5 w-5 text-blue-500"></i>
         </div>
-
-    </div>
-
-    <!-- Skeleton -->
-
-    <div class="mt-10 space-y-8">
-
-        <div class="skeleton h-12 w-2/3 rounded-xl"></div>
-
-        <div class="skeleton h-96 rounded-3xl"></div>
-
-        <div class="space-y-4">
-
-            <div class="skeleton h-8 w-60 rounded"></div>
-
-            <div class="skeleton h-5 rounded"></div>
-
-            <div class="skeleton h-5 w-11/12 rounded"></div>
-
-            <div class="skeleton h-5 w-4/5 rounded"></div>
-
+        <div class="space-y-3">
+            <div data-progress-step="writing" class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                <span data-step-icon class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">1</span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-slate-800 dark:text-slate-100">Writing your article</p>
+                    <p id="paragraphStep" class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Waiting for the draft</p>
+                </div>
+                <span data-step-status class="shrink-0 text-xs font-medium text-slate-400">Waiting</span>
+            </div>
+            <div data-progress-step="images" class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                <span data-step-icon class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">2</span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-slate-800 dark:text-slate-100">Generating images</p>
+                    <p id="imageStep" class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Images are created one at a time</p>
+                </div>
+                <span data-step-status class="shrink-0 text-xs font-medium text-slate-400">Waiting</span>
+            </div>
+            <div data-progress-step="saving" class="flex items-center gap-3 rounded-xl bg-slate-50 p-3 dark:bg-slate-800/60">
+                <span data-step-icon class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300">3</span>
+                <div class="min-w-0 flex-1">
+                    <p class="font-semibold text-slate-800 dark:text-slate-100">Saving images</p>
+                    <p id="savingStep" class="mt-0.5 text-sm text-slate-500 dark:text-slate-400">Preparing your blog library</p>
+                </div>
+                <span data-step-status class="shrink-0 text-xs font-medium text-slate-400">Waiting</span>
+            </div>
         </div>
-
-        <div class="skeleton h-72 rounded-3xl"></div>
-
-        <div class="space-y-4">
-
-            <div class="skeleton h-8 w-72 rounded"></div>
-
-            <div class="skeleton h-5 rounded"></div>
-
-            <div class="skeleton h-5 w-10/12 rounded"></div>
-
-            <div class="skeleton h-5 w-3/4 rounded"></div>
-
-        </div>
-
-    </div>
-
+    </section>
 </div>
 <script>
     const brief = document.getElementById("id_content_brief");
@@ -1478,19 +1308,147 @@ shadow-xl">
 
         updateCounter();
     }
-    document.querySelector("form").addEventListener("submit", function () {
+    const form = document.getElementById("blogForm");
 
-        const button = document.getElementById("generateButton");
+    if (form) {
+        form.addEventListener("submit", async (event) => {
+            event.preventDefault();
 
-        button.disabled = true;
-        button.innerHTML = '<i data-lucide="loader-circle" class="w-5 h-5 inline-block -mt-1 mr-2 animate-spin"></i> Generating...';
+            const button = document.getElementById("generateButton");
+            const pageContent = document.getElementById("pageContent");
+            const loadingScreen = document.getElementById("loadingSkeleton");
+            const errorBox = document.getElementById("formError");
+            let polling = true;
 
-        document.getElementById("pageContent").classList.add("hidden");
+            button.disabled = true;
+            pageContent.classList.add("hidden");
+            errorBox.classList.add("hidden");
+            loadingScreen.classList.remove("hidden");
+            if (typeof lucide !== "undefined") lucide.createIcons();
 
-        document.getElementById("loadingSkeleton").classList.remove("hidden");
-        if (typeof lucide !== "undefined") { lucide.createIcons(); }
+            const showError = (message) => {
+                polling = false;
+                loadingScreen.classList.add("hidden");
+                pageContent.classList.remove("hidden");
+                errorBox.textContent = message;
+                errorBox.classList.remove("hidden");
+                button.disabled = false;
+                button.innerHTML = '<i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-2"></i> Try Again';
+                if (typeof lucide !== "undefined") lucide.createIcons();
+                errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+            };
 
-    });
+            const updateStep = (step, state, number) => {
+                const icon = step.querySelector("[data-step-icon]");
+                const label = step.querySelector("[data-step-status]");
+                const done = state === "done";
+                const active = state === "active";
+                icon.className = done
+                    ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300"
+                    : active
+                        ? "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300"
+                        : "flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-200 text-sm font-bold text-slate-500 dark:bg-slate-700 dark:text-slate-300";
+                icon.innerHTML = done
+                    ? '<i data-lucide="check" class="h-4 w-4"></i>'
+                    : active
+                        ? '<i data-lucide="loader-circle" class="h-4 w-4 animate-spin"></i>'
+                        : String(number);
+                label.textContent = done ? "Complete" : active ? "In progress" : "Waiting";
+                label.className = done
+                    ? "shrink-0 text-xs font-semibold text-emerald-600 dark:text-emerald-400"
+                    : active
+                        ? "shrink-0 text-xs font-semibold text-blue-600 dark:text-blue-400"
+                        : "shrink-0 text-xs font-medium text-slate-400";
+            };
+
+            const updateProgress = (progress) => {
+                const percent = Math.max(0, Math.min(100, Number(progress.percent) || 0));
+                document.getElementById("progressPercent").textContent = String(percent);
+                document.getElementById("progressBar").style.width = `${percent}%`;
+                document.getElementById("progressTrack").setAttribute("aria-valuenow", String(percent));
+                document.getElementById("generationStatus").textContent = progress.message;
+                document.getElementById("llmModel").textContent = progress.llm_model || "Waiting for the text model...";
+                document.getElementById("imageModel").textContent = progress.image_model || "Waiting for image generation...";
+
+                const paragraphs = Number(progress.paragraphs_generated) || 0;
+                const images = Number(progress.images_generated) || 0;
+                const total = Number(progress.images_total) || 0;
+                const saved = Number(progress.images_saved) || 0;
+                document.getElementById("paragraphCount").textContent = paragraphs
+                    ? `${paragraphs} paragraphs generated`
+                    : "Article paragraphs will appear here when the draft is ready.";
+                document.getElementById("paragraphStep").textContent = paragraphs
+                    ? `${paragraphs} paragraphs generated`
+                    : "Writing and structuring the article";
+                document.getElementById("imageCount").textContent = `${images} of ${total} images generated`;
+                document.getElementById("imageStep").textContent = total
+                    ? `${images} / ${total} images generated`
+                    : "Images are created one at a time";
+                document.getElementById("savingStep").textContent = total
+                    ? `${saved} / ${total} images saved`
+                    : "Preparing your blog library";
+
+                const order = ["writing", "images", "saving"];
+                const current = order.indexOf(progress.stage);
+                document.querySelectorAll("[data-progress-step]").forEach((step, index) => {
+                    const state = progress.stage === "completed" || index < current
+                        ? "done"
+                        : index === current
+                            ? "active"
+                            : "waiting";
+                    updateStep(step, state, index + 1);
+                });
+                if (typeof lucide !== "undefined") lucide.createIcons();
+            };
+
+            try {
+                const response = await fetch(form.action, {
+                    method: "POST",
+                    body: new FormData(form),
+                    headers: {
+                        "X-Requested-With": "XMLHttpRequest",
+                        "Accept": "application/json"
+                    }
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    const validationMessages = Object.values(result.errors || {})
+                        .flat()
+                        .map((error) => error.message)
+                        .join(" ");
+                    throw new Error(result.error || validationMessages || "Could not start blog generation.");
+                }
+
+                while (polling) {
+                    try {
+                        const progressResponse = await fetch(result.progress_url, {
+                            headers: { "Accept": "application/json" },
+                            cache: "no-store"
+                        });
+                        if (!progressResponse.ok) throw new Error("Could not retrieve generation progress.");
+
+                        const progress = await progressResponse.json();
+                        updateProgress(progress);
+
+                        if (progress.status === "completed") {
+                            polling = false;
+                            window.location.assign(progress.redirect_url);
+                            break;
+                        }
+                        if (progress.status === "failed") {
+                            showError(progress.message || "Blog generation failed. Please try again.");
+                            break;
+                        }
+                    } catch (error) {
+                        document.getElementById("generationStatus").textContent = "Reconnecting to live progress...";
+                    }
+                    await new Promise((resolve) => setTimeout(resolve, 900));
+                }
+            } catch (error) {
+                showError(error.message || "Could not start blog generation. Please try again.");
+            }
+        });
+    }
 
 </script>
 

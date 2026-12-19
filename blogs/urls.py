@@ -3,6 +3,7 @@ from django.urls import path
 from .views import (
     GenerateBlogView,
     DashboardView,
+    generation_progress,
     blog_detail,
     my_blogs,
     edit_blog,
@@ -23,6 +24,11 @@ urlpatterns = [
     path("", DashboardView.as_view(), name="dashboard"),
 
     path("generate/", GenerateBlogView.as_view(), name="generate"),
+    path(
+        "generate/progress/<uuid:generation_id>/",
+        generation_progress,
+        name="generation_progress",
+    ),
 
     path("my/", my_blogs, name="my_blogs"),
     path("deleted/", deleted_blogs, name="deleted_blogs"),

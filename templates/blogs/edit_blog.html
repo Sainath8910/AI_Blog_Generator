@@ -8,11 +8,11 @@ Edit Blog
 
 {% csrf_token %}
 
-<div class="max-w-6xl mx-auto px-6 py-8">
+<div class="max-w-6xl mx-auto py-5 sm:py-8">
 
     <!-- ================= HEADER ================= -->
 
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex flex-col gap-4 mb-8 sm:flex-row sm:items-center sm:justify-between">
 
         <div>
 
@@ -22,7 +22,7 @@ Edit Blog
 
             </a>
 
-            <h1 class="text-5xl font-extrabold mt-3 tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mt-3 tracking-tight bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent">
 
                 Edit Blog
 
@@ -37,7 +37,7 @@ Edit Blog
         </div>
 
         <button id="saveButton" type="button"
-            class="bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-2xl shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-1 transition-all duration-300 font-semibold">
+            class="inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white px-8 py-3 rounded-2xl shadow-lg hover:shadow-indigo-500/25 hover:-translate-y-1 transition-all duration-300 font-semibold">
 
             <i data-lucide="save" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Save Changes
 
@@ -47,7 +47,7 @@ Edit Blog
 
     <!-- ================= BLOG DETAILS ================= -->
 
-    <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-8 hover:shadow-xl transition-all duration-300">
+    <div class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-5 sm:p-8 hover:shadow-xl transition-all duration-300">
 
         <h2 class="text-2xl font-semibold mb-6">
 
@@ -151,9 +151,9 @@ Edit Blog
 
     <!-- ================= HERO IMAGE ================= -->
 
-    <div class="mt-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-8 hover:shadow-xl transition-all duration-300">
+    <div class="mt-8 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-5 sm:p-8 hover:shadow-xl transition-all duration-300">
 
-        <div class="flex items-center justify-between mb-5">
+        <div class="flex flex-col gap-4 mb-5 sm:flex-row sm:items-center sm:justify-between">
 
             <div>
 
@@ -172,7 +172,7 @@ Edit Blog
             </div>
 
             <button type="button"
-                class="regenerate-hero bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium">
+                class="inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium">
 
                 <i data-lucide="image" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Hero Image
 
@@ -203,14 +203,14 @@ Edit Blog
 
         {% for chapter in chapters %}
 
-        <div class="chapter-card bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-8 hover:shadow-xl transition-all duration-300"
+        <div class="chapter-card bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl rounded-3xl shadow-[0_8px_30px_rgb(0,0,0,0.04)] dark:shadow-[0_8px_30px_rgb(0,0,0,0.1)] border border-slate-200/50 dark:border-slate-700/50 p-5 sm:p-8 hover:shadow-xl transition-all duration-300"
             data-chapter="{{ chapter.id }}">
 
             <!-- ====================================== -->
             <!-- Chapter Header -->
             <!-- ====================================== -->
 
-            <div class="flex items-center justify-between mb-6">
+            <div class="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center sm:justify-between">
 
                 <div class="flex-1">
 
@@ -226,7 +226,7 @@ Edit Blog
                 </div>
 
                 <button type="button"
-                    class="regenerate-chapter bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium"
+                    class="inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium"
                     data-chapter="{{ chapter.id }}">
 
                     <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Chapter
@@ -269,9 +269,9 @@ Edit Blog
 
             {% for paragraph in chapter.paragraphs %}
 
-            <div class="paragraph-block border border-slate-200/50 dark:border-slate-700/50 bg-slate-50/40 dark:bg-slate-800/40 rounded-2xl p-6 mb-8 hover:shadow-md transition-shadow">
+            <div class="paragraph-block border border-slate-200/50 dark:border-slate-700/50 bg-slate-50/40 dark:bg-slate-800/40 rounded-2xl p-4 sm:p-6 mb-8 hover:shadow-md transition-shadow">
 
-                <div class="flex items-center justify-between mb-3">
+                <div class="flex flex-col gap-3 mb-3 sm:flex-row sm:items-center sm:justify-between">
 
                     <h4 class="font-semibold">
 
@@ -328,7 +328,7 @@ Edit Blog
     <!-- Bottom Actions -->
     <!-- ====================================== -->
 
-    <div class="mt-10 flex flex-wrap gap-4 justify-end">
+    <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:justify-end">
 
         <button id="regenerateBlog" type="button"
             class="bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-8 py-3 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-1 transition-all duration-300 font-semibold flex items-center gap-2">
@@ -347,12 +347,12 @@ Edit Blog
 
     <!-- Toast -->
 
-    <div id="toast" class="hidden fixed top-6 right-6 bg-slate-900 text-white px-5 py-3 rounded-xl shadow-xl z-50">
+    <div id="toast" class="hidden fixed left-4 right-4 top-4 z-50 max-w-lg rounded-xl bg-slate-900 px-5 py-3 text-white shadow-xl sm:left-auto sm:right-6 sm:top-6">
 
     </div>
-    <div id="paragraphModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+    <div id="paragraphModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-3 sm:p-6">
 
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] w-full max-w-3xl p-8 shadow-2xl border border-white/20 dark:border-white/10">
+        <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 sm:p-8">
 
             <h2 class="text-2xl font-bold mb-6">
                 Regenerated Paragraph
@@ -360,7 +360,7 @@ Edit Blog
 
             <textarea id="newParagraph" rows="12" class="w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-5 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none leading-relaxed"></textarea>
 
-            <div class="flex justify-end gap-3 mt-6">
+            <div class="flex flex-col-reverse gap-3 mt-6 sm:flex-row sm:justify-end">
 
                 <button id="cancelParagraph" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 
@@ -381,9 +381,9 @@ Edit Blog
     </div>
     <div id="imageModal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-black/60">
 
-        <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="min-h-screen flex items-center justify-center p-3 sm:p-6">
 
-            <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] shadow-2xl w-full max-w-5xl border border-white/20 dark:border-white/10">
+            <div class="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white/95 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95">
 
                 <div class="p-6 border-b">
 
@@ -412,7 +412,7 @@ Edit Blog
 
                 </div>
 
-                <div class="flex justify-end gap-3 p-6 border-t">
+                <div class="flex flex-col-reverse gap-3 p-4 border-t sm:flex-row sm:justify-end sm:p-6">
 
                     <button id="rejectImage" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 
@@ -433,9 +433,9 @@ Edit Blog
         </div>
 
     </div>
-    <div id="chapterModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50">
+    <div id="chapterModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50 p-3 sm:p-6">
 
-        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] p-8 max-w-5xl border border-white/20 dark:border-white/10 shadow-2xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] p-5 sm:p-8 max-w-5xl border border-white/20 dark:border-white/10 shadow-2xl w-full max-h-[90vh] overflow-y-auto">
 
             <h2 class="text-2xl font-bold mb-4">
                 Preview Chapter
@@ -447,7 +447,7 @@ Edit Blog
 
             <textarea id="newChapterBullets" class="w-full h-40 border rounded-lg p-3"></textarea>
 
-            <div class="flex justify-end gap-3 mt-6">
+            <div class="flex flex-col-reverse gap-3 mt-6 sm:flex-row sm:justify-end">
 
                 <button id="cancelChapter" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 
@@ -470,9 +470,9 @@ Edit Blog
      Regenerate Blog Modal
 ========================================== -->
 
-    <div id="regenerateBlogModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center">
+    <div id="regenerateBlogModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-3 sm:p-6">
 
-        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6">
+        <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-xl sm:p-6">
 
             <div class="flex items-center gap-3 mb-4">
 
@@ -532,7 +532,7 @@ Edit Blog
 
             </div>
 
-            <div class="flex justify-end gap-3">
+            <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 
                 <button id="cancelRegenerateBlog" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 

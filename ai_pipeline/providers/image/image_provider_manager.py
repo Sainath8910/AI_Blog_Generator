@@ -3,6 +3,7 @@ Image Provider Manager.
 """
 
 import time
+from collections.abc import Callable
 
 from ai_pipeline.config.settings import (
     IMAGE_PRIMARY_PROVIDER,
@@ -42,6 +43,7 @@ class ImageProviderManager:
         prompt: str,
         width: int = 1024,
         height: int = 1024,
+        provider_callback: Callable[[str], None] | None = None,
     ) -> bytes:
 
         last_exception = None
@@ -54,6 +56,8 @@ class ImageProviderManager:
                 "Using image provider: %s",
                 provider.name,
             )
+            if provider_callback:
+                provider_callback(provider.name)
 
             for attempt in range(self.max_retries + 1):
 

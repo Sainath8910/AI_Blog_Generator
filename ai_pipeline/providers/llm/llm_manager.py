@@ -8,6 +8,7 @@ Responsible for:
 """
 
 import time
+from collections.abc import Callable
 
 from ai_pipeline.config.settings import (
     PRIMARY_LLM,
@@ -61,6 +62,7 @@ class LLMManager:
         user_prompt: str,
         temperature: float | None = None,
         max_output_tokens: int | None = None,
+        progress_callback: Callable[[str, dict[str, object]], None] | None = None,
     ) -> str:
 
         last_exception = None
@@ -73,6 +75,11 @@ class LLMManager:
                 "Using provider: %s",
                 provider.name,
             )
+            if progress_callback:
+                progress_callback(
+                    "llm_provider",
+                    {"model": getattr(provider, "MODEL", provider.name)},
+                )
 
             for attempt in range(self.max_retries + 1):
 

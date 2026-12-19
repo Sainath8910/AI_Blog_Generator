@@ -3,6 +3,7 @@ Main blog generation pipeline.
 """
 
 import json
+from collections.abc import Callable
 
 from ai_pipeline.models.blog import Blog
 from ai_pipeline.models.blog_request import BlogRequest
@@ -31,6 +32,7 @@ class BlogPipeline:
     def generate(
         self,
         request: BlogRequest,
+        progress_callback: Callable[[str, dict[str, object]], None] | None = None,
     ) -> Blog:
         """
         Generate a validated Blog object.
@@ -46,6 +48,7 @@ class BlogPipeline:
         raw_response = self.provider.generate(
             system_prompt=CONTENT_SYSTEM_PROMPT,
             user_prompt=user_prompt,
+            progress_callback=progress_callback,
         )
 
         clean_json = JSONUtils.extract_json(raw_response)
@@ -60,6 +63,16 @@ class BlogPipeline:
             ensure_ascii=False,
         )
         blog = self.validator.validate(clean_json)
+
+        if progress_callback:
+            paragraph_count = sum(
+                len(chapter.paragraphs)
+                for chapter in blog.chapters
+            ) + len(blog.conclusion.paragraphs)
+            progress_callback(
+                "content_generated",
+                {"paragraphs": paragraph_count},
+            )
 
         logger.info(
             "Blog validated successfully."

@@ -22,6 +22,8 @@ class OpenRouterProvider(LLMProvider):
     OpenRouter implementation.
     """
 
+    MODEL = OPENROUTER_MODEL
+
     @property
     def name(self) -> str:
         return "OpenRouter"
@@ -40,7 +42,7 @@ class OpenRouterProvider(LLMProvider):
         }
 
         payload = {
-            "model": OPENROUTER_MODEL,
+            "model": self.MODEL,
             "messages": [
                 {
                     "role": "system",

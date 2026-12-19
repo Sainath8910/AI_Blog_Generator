@@ -1,3 +1,5 @@
+from collections.abc import Callable
+
 from ai_pipeline.models.generated_image import GeneratedImage
 
 from ai_pipeline.providers.image.image_provider_manager import (
@@ -15,9 +17,13 @@ class ImageGenerator:
         self,
         prompt: str,
         alt_text: str = "",
+        provider_callback: Callable[[str], None] | None = None,
     ) -> GeneratedImage:
 
-        image_bytes = self.provider.generate(prompt)
+        image_bytes = self.provider.generate(
+            prompt,
+            provider_callback=provider_callback,
+        )
 
         return GeneratedImage(
 

@@ -1,21 +1,175 @@
+import logging
+import threading
+from datetime import timedelta
+
+from django.db import close_old_connections
 from django.shortcuts import render, redirect, get_object_or_404
+from django.urls import reverse
 from django.views import View
 from blogs.repositories.blog_repository import BlogRepository
 from ai_pipeline.models.blog_request import BlogRequest
-from blogs.models import Blog
+from blogs.models import Blog, GenerationProgress
 from .forms import BlogGenerationForm
 from .services.blog_service import BlogService
 from django.views.generic import TemplateView
 from django.contrib import messages
+from django.http import JsonResponse
 from .forms import BlogEditForm
 from .services.blog_update_service import BlogUpdateService
 from django.utils.decorators import method_decorator
-from django.http import JsonResponse
-from django.views.decorators.http import require_POST
+from django.utils import timezone
+from django.views.decorators.http import require_GET, require_POST
 from django.core.paginator import Paginator
 import json
 from blogs.services.regenerate_service import RegenerateService
 from .services.blog_regeneration_service import BlogRegenerationService
+
+logger = logging.getLogger(__name__)
+
+
+def _update_generation_progress(progress_id, state, event, details):
+    if event == "llm_provider":
+        model = str(details["model"])
+        state.update(
+            stage="writing",
+            percent=max(state["percent"], 12),
+            llm_model=model,
+            message=f"{model} started your request.",
+        )
+    elif event == "content_generated":
+        paragraphs = int(details["paragraphs"])
+        state.update(
+            stage="writing",
+            percent=max(state["percent"], 35),
+            paragraphs_generated=paragraphs,
+            message=f"Article drafted - {paragraphs} paragraphs generated.",
+        )
+    elif event == "images_started":
+        total = int(details["total"])
+        state.update(
+            stage="images",
+            percent=max(state["percent"], 38),
+            images_total=total,
+            message=f"Preparing {total} images for your article.",
+        )
+    elif event == "image_started":
+        current = int(details["current"])
+        total = int(details["total"])
+        state.update(
+            stage="images",
+            message=f"Generating image {current} of {total}.",
+        )
+    elif event == "image_provider":
+        model = str(details["model"])
+        current = int(details["current"])
+        total = int(details["total"])
+        state.update(
+            stage="images",
+            image_model=model,
+            message=f"{model} is generating image {current} of {total}.",
+        )
+    elif event == "image_generated":
+        completed = int(details["completed"])
+        total = int(details["total"])
+        state.update(
+            stage="images",
+            percent=max(state["percent"], 38 + round(42 * completed / total)),
+            images_generated=completed,
+            message=f"{completed} of {total} images generated.",
+        )
+    elif event == "images_saving":
+        state.update(
+            stage="saving",
+            percent=max(state["percent"], 82),
+            message="Images generated. Saving them to your library...",
+        )
+    elif event == "image_saved":
+        saved = int(details["saved"])
+        total = int(details["total"])
+        state.update(
+            stage="saving",
+            percent=max(state["percent"], 82 + round(13 * saved / total)),
+            images_saved=saved,
+            message=f"Saving images: {saved} of {total}.",
+        )
+    elif event == "completed":
+        state.update(
+            status="completed",
+            stage="completed",
+            percent=100,
+            message="Your blog is ready. Opening it now...",
+            redirect_url=str(details["redirect_url"]),
+        )
+    elif event == "failed":
+        state.update(
+            status="failed",
+            stage="failed",
+            message=f"Generation failed: {str(details['error'])[:200]}",
+        )
+    else:
+        raise ValueError(f"Unknown generation progress event: {event}")
+
+    updated = GenerationProgress.objects.filter(pk=progress_id).update(
+        **state,
+        updated_at=timezone.now(),
+    )
+    if updated != 1:
+        raise RuntimeError("Generation progress record could not be updated.")
+
+
+def _run_blog_generation(progress_id, blog_request):
+    close_old_connections()
+    state = {
+        "status": "running",
+        "stage": "starting",
+        "percent": 5,
+        "message": "Preparing your brief...",
+        "llm_model": "",
+        "image_model": "",
+        "paragraphs_generated": 0,
+        "images_generated": 0,
+        "images_total": 0,
+        "images_saved": 0,
+        "redirect_url": "",
+    }
+
+    try:
+        blog = BlogService().generate(
+            request=blog_request,
+            progress_callback=lambda event, details: _update_generation_progress(
+                progress_id,
+                state,
+                event,
+                details,
+            ),
+        )
+        _update_generation_progress(
+            progress_id,
+            state,
+            "completed",
+            {"redirect_url": reverse("blogs:detail", args=[blog.pk])},
+        )
+    except Exception as error:
+        logger.exception("Blog generation failed.")
+        try:
+            _update_generation_progress(
+                progress_id,
+                state,
+                "failed",
+                {"error": error},
+            )
+        except Exception:
+            logger.exception("Could not save blog generation failure progress.")
+    finally:
+        close_old_connections()
+
+
+def _get_page_window(page_obj):
+    total_pages = page_obj.paginator.num_pages
+    first_page = max(1, min(page_obj.number - 1, total_pages - 2))
+    last_page = min(total_pages, first_page + 2)
+    return range(first_page, last_page + 1)
+
 
 class GenerateBlogView(TemplateView):
     template_name = "blogs/generate_blog.html"
@@ -32,8 +186,14 @@ class GenerateBlogView(TemplateView):
     def post(self, request):
 
         form = BlogGenerationForm(request.POST)
+        is_ajax = request.headers.get("x-requested-with") == "XMLHttpRequest"
 
         if not form.is_valid():
+            if is_ajax:
+                return JsonResponse(
+                    {"errors": form.errors.get_json_data()},
+                    status=400,
+                )
 
             return self.render_to_response({
                 "form": form,
@@ -62,25 +222,57 @@ class GenerateBlogView(TemplateView):
 
         try:
 
-            service = BlogService()
+            GenerationProgress.objects.filter(
+                updated_at__lt=timezone.now() - timedelta(days=1),
+            ).delete()
+            progress = GenerationProgress.objects.create()
 
-            blog = service.generate(
+            if is_ajax:
+                # Keep the request available for progress polling while generation runs.
+                worker = threading.Thread(
+                    target=_run_blog_generation,
+                    args=(progress.pk, request_model),
+                    daemon=True,
+                )
+                try:
+                    worker.start()
+                except Exception as error:
+                    GenerationProgress.objects.filter(pk=progress.pk).update(
+                        status="failed",
+                        stage="failed",
+                        message=f"Could not start generation: {str(error)[:200]}",
+                        updated_at=timezone.now(),
+                    )
+                    raise
+                return JsonResponse(
+                    {
+                        "progress_url": reverse(
+                            "blogs:generation_progress",
+                            args=[progress.pk],
+                        ),
+                    },
+                    status=202,
+                )
 
-                request=request_model,
-
-            )
+            _run_blog_generation(progress.pk, request_model)
+            progress.refresh_from_db()
+            if progress.status != "completed":
+                raise RuntimeError(progress.message)
 
             messages.success(
                 request,
                 "Blog generated successfully."
             )
 
-            return redirect(
-                "blogs:detail",
-                blog.id,
-            )
+            return redirect(progress.redirect_url)
 
         except Exception as e:
+            logger.exception("Blog generation request failed.")
+            if is_ajax:
+                return JsonResponse(
+                    {"error": str(e)},
+                    status=500,
+                )
 
             messages.error(
                 request,
@@ -90,6 +282,33 @@ class GenerateBlogView(TemplateView):
             return self.render_to_response({
                 "form": form,
             })
+
+
+@require_GET
+def generation_progress(request, generation_id):
+    try:
+        progress = GenerationProgress.objects.get(pk=generation_id)
+    except GenerationProgress.DoesNotExist:
+        return JsonResponse(
+            {"error": "Generation progress not found."},
+            status=404,
+        )
+
+    return JsonResponse(
+        {
+            "status": progress.status,
+            "stage": progress.stage,
+            "percent": progress.percent,
+            "message": progress.message,
+            "llm_model": progress.llm_model,
+            "image_model": progress.image_model,
+            "paragraphs_generated": progress.paragraphs_generated,
+            "images_generated": progress.images_generated,
+            "images_total": progress.images_total,
+            "images_saved": progress.images_saved,
+            "redirect_url": progress.redirect_url,
+        }
+    )
         
 """class PreviewBlogView(View):
 
@@ -233,6 +452,8 @@ def my_blogs(request):
         {
 
             "page_obj": page_obj,
+
+            "page_range": _get_page_window(page_obj),
 
             "search": search,
 
@@ -458,6 +679,7 @@ def deleted_blogs(request):
         "blogs/deleted_blogs.html",
         {
             "page_obj": page_obj,
+            "page_range": _get_page_window(page_obj),
             "search": search,
             "selected_category": category,
             "selected_sort": sort,

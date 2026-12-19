@@ -27,11 +27,23 @@ font-family:'Inter',sans-serif;
 
 scroll-behavior:smooth;
 
+overflow-wrap:anywhere;
+
 }
 
 pre{
 
 overflow:auto;
+
+overflow-wrap:normal;
+
+}
+
+img{
+
+max-width:100%;
+
+height:auto;
 
 }
 
@@ -73,11 +85,11 @@ id="progress"
 class="fixed top-0 left-0 h-1 bg-blue-600 z-50">
 
 </div>
-<div class="max-w-5xl mx-auto">
+<div class="max-w-5xl mx-auto px-4 sm:px-6">
 
 <!-- Hero -->
 
-<header class="bg-white rounded-3xl shadow mt-10 overflow-hidden">
+<header class="bg-white rounded-3xl shadow mt-4 sm:mt-10 overflow-hidden">
 
 {% if blog.hero.image.path %}
 
@@ -89,7 +101,7 @@ class="rounded-2xl shadow-xl hover:scale-[1.02] transition duration-300 w-full">
 
 {% endif %}
 
-<div class="p-10">
+<div class="p-5 sm:p-10">
 
 <span
 class="inline-block bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-sm">
@@ -99,21 +111,21 @@ class="inline-block bg-blue-100 text-blue-700 px-4 py-1 rounded-full text-sm">
 </span>
 
 <h1
-class="text-5xl font-extrabold mt-6">
+class="text-3xl sm:text-5xl font-extrabold mt-6 break-words">
 
 {{ blog.title }}
 
 </h1>
 
 <p
-class="text-slate-600 text-xl mt-6">
+class="text-slate-600 text-base sm:text-xl mt-6">
 
 {{ blog.description }}
 
 </p>
 
 <div
-class="mt-8 flex gap-6 text-sm text-slate-500">
+class="mt-8 flex flex-wrap gap-3 sm:gap-6 text-sm text-slate-500">
 
 <div>
 
@@ -143,10 +155,10 @@ class="mt-8 flex gap-6 text-sm text-slate-500">
 {% for chapter in chapters %}
 
 <section
-class="bg-white rounded-3xl shadow p-10">
+class="bg-white rounded-3xl shadow p-5 sm:p-10">
 
 <h2
-class="text-3xl font-bold mb-8">
+class="text-2xl sm:text-3xl font-bold mb-8">
 
 {{ chapter.title }}
 
@@ -295,10 +307,10 @@ class="bg-slate-900 text-green-300 rounded-xl overflow-auto p-6">
 {% if blog.faq %}
 
 <section
-class="bg-white rounded-3xl shadow p-10">
+class="bg-white rounded-3xl shadow p-5 sm:p-10">
 
 <h2
-class="text-3xl font-bold mb-8">
+class="text-2xl sm:text-3xl font-bold mb-8">
 
 Frequently Asked Questions
 
@@ -333,10 +345,10 @@ class="mt-4">
 {% if blog.resources %}
 
 <section
-class="bg-white rounded-3xl shadow p-10">
+class="bg-white rounded-3xl shadow p-5 sm:p-10">
 
 <h2
-class="text-3xl font-bold mb-8">
+class="text-2xl sm:text-3xl font-bold mb-8">
 
 Resources
 
