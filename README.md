@@ -9,7 +9,7 @@ A full-stack web application that leverages artificial intelligence to generate,
 - **AI-Powered Blog Generation** - Automatically generate high-quality blog posts using Google's Generative AI models
 - **Blog Management** - Create, edit, view, and manage blog posts with an intuitive interface
 - **User Dashboard** - Personalized dashboard displaying user statistics and recent blog activity
-- **Multiple Export Formats** - Export blog content in multiple formats (PDF, DOCX, etc.)
+- **Multiple Export Formats** - Export blog content as Markdown or DOCX, or print HTML to PDF
 - **Responsive Design** - Mobile-friendly interface for seamless user experience across all devices
 - **Content Customization** - Advanced settings for controlling blog generation parameters
 - **User Profiles** - Personalized user profiles with bio and preferences
@@ -99,22 +99,21 @@ AI_Blog_Generator/
 ## 🛠️ Technology Stack
 
 ### Backend
-- **Python 3.8+** - Core backend development
+- **Python 3.12+** - Core backend development
 - **Django 6.0.6** - Web framework for robust application structure
 - **Google Generative AI** - AI-powered content generation
 - **Supabase** - Backend-as-a-service for authentication and database
-- **Celery** - Task queue for async operations
-- **Redis** - In-memory data store and message broker
 - **PostgreSQL** - Primary database (via psycopg2)
 - **Gunicorn** - WSGI HTTP Server for production
 
 ### AI/ML Pipeline
 - **Pydantic** - Data validation and schema management
-- **JSON Schema** - Schema validation
-- **Python-slugify** - URL slug generation
-- **Markdown** - Content formatting
-- **WeasyPrint** - PDF generation
+- **google-genai** - Google Generative AI client
+- **requests** - HTTP-based AI and image providers
+
+### Export
 - **python-docx** - Word document generation
+- Markdown export and print-to-PDF are handled without extra packages
 
 ### Frontend
 - **HTML5** - Markup and structure
@@ -133,11 +132,10 @@ AI_Blog_Generator/
 
 Before running this application, ensure you have:
 
-- Python 3.8 or higher
+- Python 3.12 or higher
 - pip (Python package manager)
 - Virtual environment (strongly recommended)
 - PostgreSQL database
-- Redis server (for Celery task queue)
 - Google Generative AI API Key
 - Supabase account (optional, for authentication)
 
@@ -179,9 +177,6 @@ GOOGLE_API_KEY=your-google-generative-ai-key
 # Supabase (Optional)
 SUPABASE_URL=your-supabase-url
 SUPABASE_KEY=your-supabase-key
-
-# Redis
-REDIS_URL=redis://localhost:6379/0
 ```
 
 ### 5. Run Migrations
@@ -207,24 +202,18 @@ The application will be available at `http://localhost:8000`
 
 ### Core Dependencies
 - **Django** - Web framework
+- **dj-database-url** - Database URL configuration
 - **google-genai** - Google Generative AI integration
 - **supabase** - Backend services
-- **celery** - Async task processing
-- **redis** - Message broker and caching
 - **psycopg2-binary** - PostgreSQL adapter
 - **pydantic** - Data validation
+- **python-docx** - Word document export
+- **python-dotenv** - Environment management
+- **requests** - HTTP requests to AI and image providers
 - **gunicorn** - Production server
 - **whitenoise** - Static file serving
-- **python-dotenv** - Environment management
 
-### Export & Content Processing
-- **weasyprint** - PDF generation
-- **python-docx** - Word document generation
-- **Markdown** - Markdown processing
-- **reportlab** - PDF library
-- **pillow** - Image processing
-
-For a complete list of all dependencies, refer to `requirements.txt` and `ai_pipeline/requirements.txt`
+For the complete dependency list, refer to `requirements.txt`.
 
 ---
 
@@ -258,9 +247,9 @@ For a complete list of all dependencies, refer to `requirements.txt` and `ai_pip
 
 ### 6. **Export Content**
    - Export individual blogs in multiple formats:
-     - PDF with professional formatting
      - DOCX for further editing
-     - HTML for web publication
+     - Markdown for publishing
+     - Print HTML to PDF from your browser
    - Batch export multiple blogs
 
 ### 7. **Settings Management**
@@ -310,7 +299,7 @@ gunicorn AI_Blog_Generator.wsgi:application --bind 0.0.0.0:8000
 | `core/` | Core functionality | Settings, context processors, Supabase integration |
 | `dashboard/` | User statistics | Blog overview, analytics |
 | `profile_app/` | User management | Profile models, customization |
-| `export_app/` | Content export | PDF/DOCX generation, formatting |
+| `export_app/` | Content export | Markdown and DOCX generation |
 | `settings_app/` | Configuration | User settings, preferences |
 
 ---
