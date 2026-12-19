@@ -26,6 +26,11 @@ from .services.blog_regeneration_service import BlogRegenerationService
 
 logger = logging.getLogger(__name__)
 
+GENERATION_FAILURE_MESSAGE = (
+    "We couldn't generate your blog right now. Our AI services may be "
+    "temporarily unavailable. Please try again in a few minutes."
+)
+
 
 def _update_generation_progress(progress_id, state, event, details):
     if event == "llm_provider":
@@ -104,7 +109,7 @@ def _update_generation_progress(progress_id, state, event, details):
         state.update(
             status="failed",
             stage="failed",
-            message=f"Generation failed: {str(details['error'])[:200]}",
+            message=GENERATION_FAILURE_MESSAGE,
         )
     else:
         raise ValueError(f"Unknown generation progress event: {event}")
@@ -149,7 +154,7 @@ def _run_blog_generation(progress_id, blog_request):
             "completed",
             {"redirect_url": reverse("blogs:detail", args=[blog.pk])},
         )
-    except Exception as error:
+    except Exception:
         logger.exception("Blog generation failed.")
         try:
             _update_generation_progress(
@@ -240,7 +245,7 @@ class GenerateBlogView(TemplateView):
                     GenerationProgress.objects.filter(pk=progress.pk).update(
                         status="failed",
                         stage="failed",
-                        message=f"Could not start generation: {str(error)[:200]}",
+                        message=GENERATION_FAILURE_MESSAGE,
                         updated_at=timezone.now(),
                     )
                     raise
@@ -266,17 +271,17 @@ class GenerateBlogView(TemplateView):
 
             return redirect(progress.redirect_url)
 
-        except Exception as e:
+        except Exception:
             logger.exception("Blog generation request failed.")
             if is_ajax:
                 return JsonResponse(
-                    {"error": str(e)},
+                    {"error": GENERATION_FAILURE_MESSAGE},
                     status=500,
                 )
 
             messages.error(
                 request,
-                str(e),
+                GENERATION_FAILURE_MESSAGE,
             )
 
             return self.render_to_response({
@@ -471,13 +476,40 @@ def my_blogs(request):
 def edit_blog(request, blog_id):
 
     blog = BlogRepository.get_blog(blog_id)
+    chapters = list(blog.chapters.all())
+    edit_data = {
+        "hero": blog.hero or {},
+        "keywords": blog.keywords or [],
+        "tags": blog.tags or [],
+        "key_takeaways": blog.key_takeaways or [],
+        "faq": blog.faq or [],
+        "resources": blog.resources,
+        "call_to_action": blog.call_to_action,
+        "conclusion": blog.conclusion or {},
+        "chapters": [
+            {
+                "id": chapter.id,
+                "purpose": chapter.purpose,
+                "numbered_steps": chapter.numbered_steps or [],
+                "tips": chapter.tips or [],
+                "warnings": chapter.warnings or [],
+                "notes": chapter.notes or [],
+                "examples": chapter.examples or [],
+                "quotes": chapter.quotes or [],
+                "code_examples": chapter.code_examples or [],
+                "tables": chapter.tables or [],
+            }
+            for chapter in chapters
+        ],
+    }
 
     return render(
         request,
         "blogs/edit_blog.html",
         {
             "blog": blog,
-            "chapters": blog.chapters.all(),
+            "chapters": chapters,
+            "edit_data": edit_data,
         },
     )
 @require_POST

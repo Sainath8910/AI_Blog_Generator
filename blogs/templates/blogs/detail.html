@@ -569,6 +569,26 @@
 
                 {% endif %}
 
+                {% if chapter.examples %}
+
+                <div class="my-10 rounded-2xl border border-sky-200 bg-sky-50 p-5 dark:border-sky-900 dark:bg-slate-900 sm:p-8">
+                    <h3 class="mb-5 text-xl font-bold text-sky-800 dark:text-sky-300 sm:text-2xl">Examples</h3>
+                    <div class="space-y-5">
+                        {% for example in chapter.examples %}
+                        <article class="rounded-xl bg-white p-5 shadow-sm dark:bg-slate-950">
+                            {% if example.title %}
+                            <h4 class="text-lg font-semibold">{{ example.title }}</h4>
+                            {% endif %}
+                            {% if example.description %}
+                            <p class="mt-2 leading-7 text-slate-700 dark:text-slate-300">{{ example.description }}</p>
+                            {% endif %}
+                        </article>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                {% endif %}
+
                 {% if chapter.quotes %}
 
                     {% for quote in chapter.quotes %}
@@ -576,7 +596,14 @@
                     <blockquote
                         class="my-8 border-l-4 border-slate-300 pl-4 text-lg italic text-slate-600 dark:text-slate-300 sm:my-12 sm:pl-8 sm:text-2xl">
 
-                        "{{ quote }}"
+                        {% if quote.text %}
+                        &ldquo;{{ quote.text }}&rdquo;
+                        {% else %}
+                        &ldquo;{{ quote }}&rdquo;
+                        {% endif %}
+                        {% if quote.author %}
+                        <cite class="mt-2 block text-sm not-italic">&mdash; {{ quote.author }}</cite>
+                        {% endif %}
 
                     </blockquote>
 
@@ -596,8 +623,12 @@
 
                             <span>
 
-                                {{ code.language }}
+                                {% if code.title %}{{ code.title }}{% else %}Code Example{% endif %}
 
+                            </span>
+
+                            <span class="ml-auto mr-4 text-sm">
+                                {{ code.language }}
                             </span>
 
                             <button
@@ -613,6 +644,9 @@
                             class="overflow-x-auto rounded-xl p-4 sm:p-6
            bg-gray-100 text-gray-900
            dark:bg-[#1e1e1e] dark:text-gray-100"><code>{{ code.code }}</code></pre>
+                        {% if code.explanation %}
+                        <p class="bg-white px-5 py-4 text-sm leading-6 text-slate-700 dark:bg-slate-900 dark:text-slate-300">{{ code.explanation }}</p>
+                        {% endif %}
 
                     </div>
 
@@ -626,6 +660,10 @@
 
                     <div
                         class="my-8 overflow-x-auto sm:my-12">
+
+                        {% if table.title %}
+                        <h3 class="mb-3 text-lg font-semibold">{{ table.title }}</h3>
+                        {% endif %}
 
                         <table
                             class="min-w-full border border-slate-300 dark:border-slate-700">
@@ -793,6 +831,31 @@
                 <div
                     class="grid gap-4 md:grid-cols-2 sm:gap-6">
 
+                    {% if blog.resources.official_docs or blog.resources.recommended_tools or blog.resources.further_reading %}
+
+                    {% for item in blog.resources.official_docs %}
+                    <div class="rounded-2xl bg-white p-4 shadow dark:bg-slate-900 sm:p-6">
+                        <h3 class="text-xl font-bold">Official documentation</h3>
+                        <p class="mt-2 break-words text-slate-600 dark:text-slate-300">{{ item }}</p>
+                    </div>
+                    {% endfor %}
+
+                    {% for item in blog.resources.recommended_tools %}
+                    <div class="rounded-2xl bg-white p-4 shadow dark:bg-slate-900 sm:p-6">
+                        <h3 class="text-xl font-bold">Recommended tool</h3>
+                        <p class="mt-2 break-words text-slate-600 dark:text-slate-300">{{ item }}</p>
+                    </div>
+                    {% endfor %}
+
+                    {% for item in blog.resources.further_reading %}
+                    <div class="rounded-2xl bg-white p-4 shadow dark:bg-slate-900 sm:p-6">
+                        <h3 class="text-xl font-bold">Further reading</h3>
+                        <p class="mt-2 break-words text-slate-600 dark:text-slate-300">{{ item }}</p>
+                    </div>
+                    {% endfor %}
+
+                    {% else %}
+
                     {% for resource in blog.resources %}
 
                     <div
@@ -833,53 +896,9 @@
 
                     {% endfor %}
 
+                    {% endif %}
+
                 </div>
-
-            </section>
-
-            {% endif %}
-
-            <!-- ========================================= -->
-            <!-- CONCLUSION -->
-            <!-- ========================================= -->
-
-            {% if blog.conclusion %}
-
-            <section
-                id="conclusion"
-                class="mb-12 sm:mb-16 lg:mb-20">
-
-                <h2
-                    class="mb-6 text-2xl font-bold sm:mb-10 sm:text-4xl">
-
-                    Conclusion
-
-                </h2>
-
-                {% if blog.conclusion.image.path %}
-
-                <img
-
-                    src="{{ blog.conclusion.image.path }}"
-
-                    alt="{{ blog.conclusion.image.alt_text }}"
-
-                    loading="lazy"
-
-                    class="mb-6 max-h-[520px] w-full rounded-2xl object-cover shadow-xl sm:mb-10 sm:rounded-3xl">
-
-                {% endif %}
-
-                {% for paragraph in blog.conclusion.paragraphs %}
-
-                <p
-                    class="mb-5 text-base leading-8 text-slate-700 dark:text-slate-300 sm:mb-6 sm:text-lg sm:leading-9">
-
-                    {{ paragraph }}
-
-                </p>
-
-                {% endfor %}
 
             </section>
 
@@ -915,7 +934,7 @@
 
                     <a
 
-                        href="{{ blog.call_to_action.button_url|default:'#' }}"
+                        href="{% if blog.call_to_action.button_url %}{{ blog.call_to_action.button_url }}{% elif blog.call_to_action.button_link %}{{ blog.call_to_action.button_link }}{% else %}#{% endif %}"
 
                         class="mt-6 inline-block rounded-xl bg-blue-600 px-6 py-3 font-semibold hover:bg-blue-700 sm:mt-8 sm:px-8 sm:py-4">
 
@@ -930,6 +949,52 @@
             </section>
 
             {% endif %}
+
+                    <!-- ========================================= -->
+                    <!-- CONCLUSION -->
+                    <!-- ========================================= -->
+
+                    {% if blog.conclusion.paragraphs or blog.conclusion.image.path %}
+
+                    <section
+                        id="conclusion"
+                        class="mb-12 sm:mb-16 lg:mb-20">
+
+                        <h2
+                class="mb-6 text-2xl font-bold sm:mb-10 sm:text-4xl">
+
+                Conclusion
+
+                        </h2>
+
+                        {% if blog.conclusion.image.path %}
+
+                        <img
+
+                src="{{ blog.conclusion.image.path }}"
+
+                alt="{{ blog.conclusion.image.alt_text }}"
+
+                loading="lazy"
+
+                class="mb-6 max-h-[520px] w-full rounded-2xl object-cover shadow-xl sm:mb-10 sm:rounded-3xl">
+
+                        {% endif %}
+
+                        {% for paragraph in blog.conclusion.paragraphs %}
+
+                        <p
+                class="mb-5 text-base leading-8 text-slate-700 dark:text-slate-300 sm:mb-6 sm:text-lg sm:leading-9">
+
+                {{ paragraph }}
+
+                        </p>
+
+                        {% endfor %}
+
+                    </section>
+
+                    {% endif %}
 
                     </div>
 

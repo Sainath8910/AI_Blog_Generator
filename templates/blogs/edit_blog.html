@@ -116,6 +116,30 @@ Edit Blog
 
             <div>
 
+                <label>Topic</label>
+
+                <input id="topic" value="{{ blog.topic }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
+
+            </div>
+
+            <div>
+
+                <label>Blog Type</label>
+
+                <input id="blogType" value="{{ blog.blog_type }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
+
+            </div>
+
+            <div>
+
+                <label>Length</label>
+
+                <input id="blogLength" value="{{ blog.length }}" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
+
+            </div>
+
+            <div>
+
                 <label>Status</label>
 
                 <select id="status" class="mt-2 w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-4 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none">
@@ -148,6 +172,83 @@ Edit Blog
         </div>
 
     </div>
+
+    <!-- ================= OTHER BLOG CONTENT ================= -->
+
+    <section id="blogContentEditor" class="mt-8 rounded-3xl border border-slate-200/50 bg-white/80 p-5 shadow dark:border-slate-700/50 dark:bg-slate-900/80 sm:p-8">
+
+        <h2 class="text-2xl font-semibold">Blog Sections</h2>
+        <p class="mt-2 text-sm text-slate-500">Optional sections stay visible here. Add entries only for the content you want to include.</p>
+
+        <div class="mt-6 grid gap-6 md:grid-cols-2">
+            <div>
+                <label for="heroSubtitle" class="font-medium">Hero Subtitle</label>
+                <textarea id="heroSubtitle" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="heroSummary" class="font-medium">Hero Summary</label>
+                <textarea id="heroSummary" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="heroAltText" class="font-medium">Hero Image Description</label>
+                <textarea id="heroAltText" rows="3" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="keywords" class="font-medium">Keywords</label>
+                <textarea id="keywords" rows="3" placeholder="One keyword per line" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+            <div>
+                <label for="tags" class="font-medium">Tags</label>
+                <textarea id="tags" rows="3" placeholder="One tag per line" class="mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+            </div>
+
+            <div class="md:col-span-2">
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-semibold">Key Takeaways</h3>
+                    <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="key_takeaways">Add takeaway</button>
+                </div>
+                <div class="mt-3 grid grid-cols-1 gap-4 lg:grid-cols-2" data-entry-list="key_takeaways"></div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between gap-3">
+                    <h3 class="font-semibold">Frequently Asked Questions</h3>
+                    <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="faq">Add question</button>
+                </div>
+                <div class="mt-3 space-y-3" data-entry-list="faq"></div>
+            </div>
+
+            <div class="md:col-span-2">
+                <h3 class="font-semibold">Resources</h3>
+                <p class="mt-1 text-xs text-slate-500">Add one item per line in each group. Existing resource cards remain editable below when present.</p>
+                <div id="resourceCategories" class="mt-3 grid gap-4 md:grid-cols-3">
+                    <div><label for="officialDocs" class="text-sm font-medium">Official documentation</label><textarea id="officialDocs" rows="4" class="resource-category mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" data-resource-category="official_docs"></textarea></div>
+                    <div><label for="recommendedTools" class="text-sm font-medium">Recommended tools</label><textarea id="recommendedTools" rows="4" class="resource-category mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" data-resource-category="recommended_tools"></textarea></div>
+                    <div><label for="furtherReading" class="text-sm font-medium">Further reading</label><textarea id="furtherReading" rows="4" class="resource-category mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" data-resource-category="further_reading"></textarea></div>
+                </div>
+                <div id="resourceCardsEditor" class="mt-4 hidden">
+                    <div class="flex items-center justify-between gap-3">
+                        <h4 class="text-sm font-semibold">Resource cards</h4>
+                        <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="resources">Add resource</button>
+                    </div>
+                    <div class="mt-3 space-y-3" data-entry-list="resources"></div>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="font-semibold">Call to Action</h3>
+                <div class="mt-3 space-y-3">
+                    <input id="ctaType" type="text" placeholder="Action type (optional)" aria-label="Call to action type" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                    <input id="ctaTitle" type="text" placeholder="Heading" aria-label="Call to action heading" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                    <textarea id="ctaDescription" rows="3" placeholder="Description" aria-label="Call to action description" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+                    <input id="ctaButtonText" type="text" placeholder="Button text" aria-label="Call to action button text" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                    <input id="ctaButtonLink" type="url" placeholder="Button destination (optional)" aria-label="Call to action button destination" class="w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50">
+                </div>
+            </div>
+
+        </div>
+
+    </section>
 
     <!-- ================= HERO IMAGE ================= -->
 
@@ -237,6 +338,11 @@ Edit Blog
 
             </div>
 
+            <div class="mb-6">
+                <label class="font-medium">Chapter Purpose</label>
+                <input type="text" class="chapter-purpose mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 shadow-inner outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-500/20 dark:border-slate-700 dark:bg-slate-950/50" value="{{ chapter.purpose }}">
+            </div>
+
             <!-- ====================================== -->
             <!-- Chapter Image -->
             <!-- ====================================== -->
@@ -254,7 +360,7 @@ Edit Blog
                 <div class="mt-4">
 
                     <button type="button"
-                        class="regenerate-image bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium"
+                        class="regenerate-image rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 px-6 py-2.5 font-medium text-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:from-emerald-600 hover:to-teal-700 hover:shadow-teal-500/25"
                         data-chapter="{{ chapter.id }}">
 
                         <i data-lucide="image" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Image
@@ -262,7 +368,15 @@ Edit Blog
                     </button>
 
                 </div>
+                <label class="mt-4 block text-sm font-medium">Image description</label>
+                <input type="text" class="chapter-image-alt mt-1 w-full rounded-xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50" value="{{ chapter.image.alt_text }}">
 
+            </div>
+
+            {% else %}
+
+            <div class="mb-8 rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-500 dark:border-slate-700">
+                No chapter image.
             </div>
 
             {% endif %}
@@ -295,16 +409,25 @@ Edit Blog
 
                 <textarea rows="7" class="chapter-paragraph w-full border border-slate-200 dark:border-slate-700 rounded-2xl p-5 bg-white/50 dark:bg-slate-950/50 focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500 transition-all shadow-inner outline-none leading-relaxed"
                     data-chapter="{{ chapter.id }}" data-index="{{ forloop.counter0 }}">{{ paragraph }}</textarea>
+                <button type="button" class="remove-paragraph mt-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40">Remove paragraph</button>
 
+            </div>
+
+            {% empty %}
+
+            <div class="paragraph-block mb-8">
+                <label class="font-semibold">Paragraph</label>
+                <textarea rows="7" class="chapter-paragraph mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-5 leading-relaxed dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+                <button type="button" class="remove-paragraph mt-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40">Remove paragraph</button>
             </div>
 
             {% endfor %}
 
+            <button type="button" class="add-chapter-paragraph rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40">Add paragraph</button>
+
             <!-- ====================================== -->
             <!-- Bullet Points -->
             <!-- ====================================== -->
-
-            {% if chapter.bullet_points %}
 
             <div class="mt-8">
 
@@ -320,13 +443,71 @@ Edit Blog
 
             </div>
 
-            {% endif %}
+            <section class="mt-8 rounded-2xl border border-slate-200 p-5 dark:border-slate-700">
+                <h3 class="text-lg font-semibold">Additional Chapter Content</h3>
+                <div class="mt-5 grid gap-6 md:grid-cols-2">
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Numbered Steps</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="numbered_steps">Add step</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="numbered_steps"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Examples</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="examples">Add example</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="examples"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Quotes</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="quotes">Add quote</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="quotes"></div>
+                    </div>
+                    <div>
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Code Examples</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="code_examples">Add code example</button></div>
+                        <div class="mt-3 space-y-3" data-entry-list="code_examples"></div>
+                    </div>
+                    <div class="md:col-span-2">
+                        <div class="flex items-center justify-between gap-3"><h4 class="font-medium">Tables</h4><button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="tables">Add table</button></div>
+                        <p class="mt-1 text-xs text-slate-500">Enter one column heading per line. In each row, separate cells with a vertical bar (|).</p>
+                        <div class="mt-3 space-y-3" data-entry-list="tables"></div>
+                    </div>
+                    <div>
+                        <label class="font-medium">Tips</label>
+                        <p class="mt-1 text-xs text-slate-500">One tip per line.</p>
+                        <textarea rows="5" class="chapter-list mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50" data-field="tips"></textarea>
+                    </div>
+                    <div>
+                        <label class="font-medium">Warnings</label>
+                        <p class="mt-1 text-xs text-slate-500">One warning per line.</p>
+                        <textarea rows="5" class="chapter-list mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50" data-field="warnings"></textarea>
+                    </div>
+                    <div>
+                        <label class="font-medium">Notes</label>
+                        <p class="mt-1 text-xs text-slate-500">One note per line.</p>
+                        <textarea rows="5" class="chapter-list mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-4 dark:border-slate-700 dark:bg-slate-950/50" data-field="notes"></textarea>
+                    </div>
+                </div>
+            </section>
 
         </div>
 
         {% endfor %}
 
     </div>
+
+    <section id="conclusionEditor" class="mt-8 rounded-3xl border border-slate-200/50 bg-white/80 p-5 shadow dark:border-slate-700/50 dark:bg-slate-900/80 sm:p-8">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="text-2xl font-semibold">Conclusion</h2>
+            <button type="button" class="add-entry-button rounded-lg border border-blue-200 px-3 py-2 text-sm font-medium text-blue-700 hover:bg-blue-50 dark:border-blue-900 dark:text-blue-300 dark:hover:bg-blue-950/40" data-add-entry="conclusion_paragraphs">Add paragraph</button>
+        </div>
+        <div class="mt-4 space-y-3" data-entry-list="conclusion_paragraphs"></div>
+        <label for="conclusionAltText" class="mt-5 block text-sm font-medium">Conclusion image description</label>
+        <textarea id="conclusionAltText" rows="2" class="mt-1 w-full rounded-2xl border border-slate-200 bg-white/50 p-3 dark:border-slate-700 dark:bg-slate-950/50"></textarea>
+        <div class="mt-4">
+            {% if blog.conclusion.image.path %}
+            <img id="conclusionImagePreview" src="{{ blog.conclusion.image.path }}" alt="{{ blog.conclusion.image.alt_text }}" class="max-h-64 max-w-full rounded-xl border object-contain">
+            {% else %}
+            <img id="conclusionImagePreview" alt="" class="hidden max-h-64 max-w-full rounded-xl border object-contain">
+            <p id="conclusionImagePlaceholder" class="rounded-xl border border-dashed border-slate-300 p-6 text-sm text-slate-500 dark:border-slate-700">No conclusion image.</p>
+            {% endif %}
+        </div>
+    </section>
 
     <!-- ====================================== -->
     <!-- Bottom Actions -->
@@ -354,7 +535,7 @@ Edit Blog
     <div id="toast" class="hidden fixed left-4 right-4 top-4 z-50 max-w-lg rounded-xl bg-slate-900 px-5 py-3 text-white shadow-xl sm:left-auto sm:right-6 sm:top-6">
 
     </div>
-    <div id="paragraphModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-3 sm:p-6">
+    <div id="paragraphModal" class="fixed inset-0 hidden items-center justify-center bg-black/50 z-50 p-3 sm:p-6 flex">
 
         <div class="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-[2rem] border border-white/20 bg-white/95 p-5 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 sm:p-8">
 
@@ -438,7 +619,7 @@ Edit Blog
         </div>
 
     </div>
-    <div id="chapterModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50 p-3 sm:p-6">
+    <div id="chapterModal" class="fixed inset-0 hidden items-center justify-center bg-black/60 z-50 p-3 sm:p-6 flex">
 
         <div class="bg-white/95 dark:bg-slate-900/95 backdrop-blur-2xl rounded-[2rem] p-5 sm:p-8 max-w-5xl border border-white/20 dark:border-white/10 shadow-2xl w-full max-h-[90vh] overflow-y-auto">
 
@@ -560,12 +741,254 @@ Edit Blog
         </div>
 
     </div>
+    {{ edit_data|json_script:"blogEditData" }}
     <script>
         let currentLoadingButton = null;
         let currentImage = null;
         let generatedImage = null;
         let currentTextarea = null;
         const BLOG_ID = "{{ blog.id }}";
+        const INITIAL_BLOG_DATA = JSON.parse(
+            document.getElementById("blogEditData").textContent
+        );
+
+        const initialHero = INITIAL_BLOG_DATA.hero || {};
+        const initialHeroImage = initialHero.image || {};
+        document.getElementById("heroSubtitle").value = initialHero.subtitle || "";
+        document.getElementById("heroSummary").value = initialHero.summary || "";
+        document.getElementById("heroAltText").value = initialHeroImage.alt_text || "";
+        document.getElementById("keywords").value = (INITIAL_BLOG_DATA.keywords || []).join("\n");
+        document.getElementById("tags").value = (INITIAL_BLOG_DATA.tags || []).join("\n");
+
+        const entryDefinitions = {
+            key_takeaways: {
+                fields: [
+                    { name: "title", label: "Title" },
+                    { name: "description", label: "Description", multiline: true, rows: 3 },
+                ],
+            },
+            faq: {
+                fields: [
+                    { name: "question", label: "Question" },
+                    { name: "answer", label: "Answer", multiline: true, rows: 3 },
+                ],
+            },
+            resources: {
+                fields: [
+                    { name: "title", label: "Resource name" },
+                    { name: "description", label: "Description", multiline: true, rows: 3 },
+                    { name: "url", label: "Resource link" },
+                ],
+            },
+            numbered_steps: {
+                fields: [
+                    { name: "title", label: "Step title" },
+                    { name: "description", label: "Step description", multiline: true, rows: 3 },
+                ],
+            },
+            examples: {
+                fields: [
+                    { name: "title", label: "Example title" },
+                    { name: "description", label: "Example description", multiline: true, rows: 3 },
+                ],
+            },
+            quotes: {
+                fields: [
+                    { name: "text", label: "Quote", multiline: true, rows: 3 },
+                    { name: "author", label: "Author" },
+                ],
+            },
+            code_examples: {
+                fields: [
+                    { name: "title", label: "Example title" },
+                    { name: "language", label: "Programming language" },
+                    { name: "code", label: "Code", multiline: true, rows: 8 },
+                    { name: "explanation", label: "Explanation", multiline: true, rows: 3 },
+                ],
+            },
+            conclusion_paragraphs: {
+                fields: [
+                    { name: "text", label: "Conclusion paragraph", multiline: true, rows: 4 },
+                ],
+            },
+        };
+
+        let nextEntryId = 0;
+        const entryInputClasses = "mt-1 w-full rounded-xl border border-slate-200 bg-white/70 p-3 dark:border-slate-700 dark:bg-slate-950/70";
+
+        function createEntryField(field, value) {
+            const wrapper = document.createElement("div");
+            const label = document.createElement("label");
+            const id = `entry-field-${nextEntryId++}`;
+            const control = document.createElement(field.multiline ? "textarea" : "input");
+            label.htmlFor = id;
+            label.textContent = field.label;
+            control.id = id;
+            control.className = entryInputClasses;
+            control.dataset.entryField = field.name;
+            control.value = value || "";
+            if (field.multiline) {
+                control.rows = field.rows || 3;
+            } else {
+                control.type = field.name === "url" ? "url" : "text";
+            }
+            wrapper.append(label, control);
+            return wrapper;
+        }
+
+        function createEntry(container, name, value) {
+            const entry = document.createElement("div");
+            entry.className = "repeatable-entry rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-900";
+            entry.dataset.entryName = name;
+
+            if (name === "tables") {
+                entry.append(createEntryField({ name: "title", label: "Table title" }, value.title));
+                entry.append(createEntryField({
+                    name: "headers_text",
+                    label: "Column headings (one per line)",
+                    multiline: true,
+                    rows: 3,
+                }, (value.headers || []).join("\n")));
+                entry.append(createEntryField({
+                    name: "rows_text",
+                    label: "Rows (separate cells with |)",
+                    multiline: true,
+                    rows: 5,
+                }, (value.rows || []).map(row => row.join(" | ")).join("\n")));
+            } else {
+                entryDefinitions[name].fields.forEach(field => {
+                    entry.append(createEntryField(field, value[field.name]));
+                });
+            }
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-entry-button mt-3 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40";
+            remove.textContent = "Remove";
+            remove.addEventListener("click", () => entry.remove());
+            entry.append(remove);
+            container.append(entry);
+        }
+
+        function populateEntryList(container, name, values) {
+            (Array.isArray(values) ? values : []).forEach(value => {
+                createEntry(container, name, value || {});
+            });
+        }
+
+        document.querySelectorAll("[data-add-entry]").forEach(button => {
+            button.addEventListener("click", () => {
+                const scope = button.closest(".chapter-card") || document;
+                const container = scope.querySelector(
+                    `[data-entry-list="${button.dataset.addEntry}"]`
+                );
+                createEntry(container, button.dataset.addEntry, {});
+            });
+        });
+
+        populateEntryList(
+            document.querySelector('[data-entry-list="key_takeaways"]'),
+            "key_takeaways",
+            INITIAL_BLOG_DATA.key_takeaways
+        );
+        populateEntryList(
+            document.querySelector('[data-entry-list="faq"]'),
+            "faq",
+            INITIAL_BLOG_DATA.faq
+        );
+
+        const initialResources = INITIAL_BLOG_DATA.resources;
+        const resourceCategories = document.getElementById("resourceCategories");
+        const resourceCardsEditor = document.getElementById("resourceCardsEditor");
+        const isResourceCardList = Array.isArray(initialResources);
+        if (isResourceCardList) {
+            resourceCategories.classList.add("hidden");
+            resourceCardsEditor.classList.remove("hidden");
+            populateEntryList(
+                document.querySelector('[data-entry-list="resources"]'),
+                "resources",
+                initialResources
+            );
+        } else {
+            document.querySelectorAll(".resource-category").forEach(field => {
+                const values = initialResources && initialResources[field.dataset.resourceCategory];
+                field.value = Array.isArray(values) ? values.join("\n") : "";
+            });
+        }
+
+        const initialCallToAction = INITIAL_BLOG_DATA.call_to_action || {};
+        document.getElementById("ctaType").value = initialCallToAction.type || "";
+        document.getElementById("ctaTitle").value = initialCallToAction.title || "";
+        document.getElementById("ctaDescription").value = initialCallToAction.description || "";
+        document.getElementById("ctaButtonText").value = initialCallToAction.button_text || "";
+        document.getElementById("ctaButtonLink").value =
+            initialCallToAction.button_url || initialCallToAction.button_link || "";
+
+        const initialConclusion = INITIAL_BLOG_DATA.conclusion || {};
+        populateEntryList(
+            document.querySelector('[data-entry-list="conclusion_paragraphs"]'),
+            "conclusion_paragraphs",
+            (initialConclusion.paragraphs || []).map(text => ({ text }))
+        );
+        document.getElementById("conclusionAltText").value =
+            (initialConclusion.image || {}).alt_text || "";
+
+        const chapterContentFields = [
+            "numbered_steps",
+            "examples",
+            "quotes",
+            "code_examples",
+            "tables",
+        ];
+        const chapterListFields = ["tips", "warnings", "notes"];
+        document.querySelectorAll(".chapter-card").forEach(card => {
+            const chapter = INITIAL_BLOG_DATA.chapters.find(
+                item => String(item.id) === card.dataset.chapter
+            ) || {};
+            chapterContentFields.forEach(field => {
+                populateEntryList(
+                    card.querySelector(`[data-entry-list="${field}"]`),
+                    field,
+                    chapter[field]
+                );
+            });
+            chapterListFields.forEach(field => {
+                card.querySelector(`.chapter-list[data-field="${field}"]`).value =
+                    (chapter[field] || []).join("\n");
+            });
+        });
+
+        function addChapterParagraph(value = "") {
+            const block = document.createElement("div");
+            block.className = "paragraph-block mb-8";
+            const label = document.createElement("label");
+            label.className = "font-semibold";
+            label.textContent = "Paragraph";
+            const textarea = document.createElement("textarea");
+            textarea.rows = 7;
+            textarea.className = "chapter-paragraph mt-2 w-full rounded-2xl border border-slate-200 bg-white/50 p-5 leading-relaxed dark:border-slate-700 dark:bg-slate-950/50";
+            textarea.value = value;
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "remove-paragraph mt-2 rounded-lg px-3 py-2 text-sm text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-950/40";
+            remove.textContent = "Remove paragraph";
+            remove.addEventListener("click", () => block.remove());
+            block.append(label, textarea, remove);
+            return block;
+        }
+
+        document.querySelectorAll(".chapter-card").forEach(card => {
+            card.querySelectorAll(".remove-paragraph").forEach(button => {
+                button.addEventListener("click", () => {
+                    button.closest(".paragraph-block").remove();
+                });
+            });
+            card.querySelector(".add-chapter-paragraph").addEventListener("click", event => {
+                const button = event.currentTarget;
+                card.insertBefore(addChapterParagraph(), button);
+            });
+        });
+
         function setLoading(button, text) {
 
             button.disabled = true;
@@ -667,6 +1090,81 @@ Edit Blog
            Collect Blog
         ========================================== */
 
+        function readLines(value) {
+            return value.split("\n").map(item => item.trim()).filter(Boolean);
+        }
+
+        function collectEntries(container) {
+            return Array.from(container.querySelectorAll(".repeatable-entry"))
+                .map(entry => Object.fromEntries(
+                    Array.from(entry.querySelectorAll("[data-entry-field]"))
+                        .map(field => [field.dataset.entryField, field.value.trim()])
+                ))
+                .filter(entry => Object.values(entry).some(Boolean));
+        }
+
+        function collectTables(container) {
+            return Array.from(container.querySelectorAll(".repeatable-entry"))
+                .map((entry, index) => {
+                    const title = entry.querySelector('[data-entry-field="title"]').value.trim();
+                    const headers = readLines(entry.querySelector('[data-entry-field="headers_text"]').value);
+                    const rowLines = readLines(entry.querySelector('[data-entry-field="rows_text"]').value);
+                    const rows = rowLines.map(row => row.split("|").map(cell => cell.trim()));
+                    if ((headers.length || rows.length) && !headers.length) {
+                        throw new Error(`Table ${index + 1} needs at least one column heading.`);
+                    }
+                    if (rows.some(row => row.length !== headers.length)) {
+                        throw new Error(`Every row in table ${index + 1} must have ${headers.length} cells separated by |.`);
+                    }
+                    if (!title && !headers.length && !rows.length) {
+                        return null;
+                    }
+                    return { title, headers, rows };
+                })
+                .filter(Boolean);
+        }
+
+        function collectResources() {
+            if (isResourceCardList) {
+                return collectEntries(
+                    document.querySelector('[data-entry-list="resources"]')
+                );
+            }
+
+            const resources = JSON.parse(JSON.stringify(initialResources || {}));
+            const categories = ["official_docs", "recommended_tools", "further_reading"];
+            categories.forEach(category => {
+                const field = document.querySelector(`[data-resource-category="${category}"]`);
+                resources[category] = readLines(field.value);
+            });
+            const hasCategoryContent = categories.some(category => resources[category].length);
+            const hasOtherContent = Object.keys(resources).some(
+                key => !categories.includes(key) && resources[key]
+            );
+            return hasCategoryContent || hasOtherContent ? resources : null;
+        }
+
+        function collectCallToAction() {
+            const initial = JSON.parse(JSON.stringify(initialCallToAction));
+            const title = document.getElementById("ctaTitle").value.trim();
+            const description = document.getElementById("ctaDescription").value.trim();
+            const buttonText = document.getElementById("ctaButtonText").value.trim();
+            const buttonLink = document.getElementById("ctaButtonLink").value.trim();
+            const type = document.getElementById("ctaType").value.trim();
+            if (!title && !description && !buttonText && !buttonLink && !type) {
+                return null;
+            }
+            initial.type = type || initial.type || "custom";
+            initial.title = title;
+            initial.description = description;
+            initial.button_text = buttonText;
+            initial.button_url = buttonLink;
+            if ("button_link" in initial) {
+                initial.button_link = buttonLink;
+            }
+            return initial;
+        }
+
         function collectBlogData() {
 
             const blog = {
@@ -689,27 +1187,71 @@ Edit Blog
                 target_audience:
                     document.getElementById("targetAudience").value,
 
+                topic:
+                    document.getElementById("topic").value,
+
+                blog_type:
+                    document.getElementById("blogType").value,
+
+                length:
+                    document.getElementById("blogLength").value,
+
                 status:
                     document.getElementById("status").value,
+
+                keywords:
+                    readLines(document.getElementById("keywords").value),
+
+                tags:
+                    readLines(document.getElementById("tags").value),
+
+                key_takeaways: collectEntries(
+                    document.querySelector('[data-entry-list="key_takeaways"]')
+                ),
+
+                faq: collectEntries(
+                    document.querySelector('[data-entry-list="faq"]')
+                ),
+
+                resources: collectResources(),
+
+                call_to_action: collectCallToAction(),
 
                 chapters: []
 
             };
 
-            // Hero image
+            const hero = JSON.parse(JSON.stringify(INITIAL_BLOG_DATA.hero || {}));
+            hero.title = document.getElementById("title").value;
+            hero.subtitle = document.getElementById("heroSubtitle").value;
+            hero.summary = document.getElementById("heroSummary").value;
+            hero.image = {
+                ...(hero.image || {}),
+                alt_text: document.getElementById("heroAltText").value,
+            };
+
             const heroImg = document.querySelector(".hero-image");
 
             if (heroImg) {
-                blog.hero = {
-                    image: {
-                        path: heroImg.src,
-                        storage_path: heroImg.dataset.storagePath,
-                        prompt: heroImg.dataset.prompt,
-                        alt_text: heroImg.alt,
-                        provider: heroImg.dataset.provider || "",
-                    }
+                hero.image = {
+                    ...hero.image,
+                    path: heroImg.src,
+                    storage_path: heroImg.dataset.storagePath,
+                    prompt: heroImg.dataset.prompt,
+                    alt_text: document.getElementById("heroAltText").value,
+                    provider: heroImg.dataset.provider || "",
                 };
             }
+            blog.hero = hero;
+            const conclusion = JSON.parse(JSON.stringify(initialConclusion));
+            conclusion.paragraphs = collectEntries(
+                document.querySelector('[data-entry-list="conclusion_paragraphs"]')
+            ).map(entry => entry.text);
+            conclusion.image = {
+                ...(conclusion.image || {}),
+                alt_text: document.getElementById("conclusionAltText").value,
+            };
+            blog.conclusion = conclusion;
 
             document
                 .querySelectorAll(".chapter-card")
@@ -717,15 +1259,22 @@ Edit Blog
 
                     const chapterId = card.dataset.chapter;
 
+                    const initialChapter = INITIAL_BLOG_DATA.chapters.find(
+                        item => String(item.id) === chapterId
+                    ) || {};
                     const title =
                         card.querySelector(".chapter-title").value;
+                    const purpose =
+                        card.querySelector(".chapter-purpose").value;
 
                     const paragraphs = [];
 
                     card.querySelectorAll(".chapter-paragraph")
                         .forEach(p => {
 
-                            paragraphs.push(p.value);
+                            if (p.value.trim()) {
+                                paragraphs.push(p.value.trim());
+                            }
 
                         });
 
@@ -748,15 +1297,32 @@ Edit Blog
                     const chapterData = {
                         id: chapterId,
                         title,
+                        purpose,
                         paragraphs,
                         bullet_points: bullets,
                     };
+                    chapterContentFields.forEach(field => {
+                        const container = card.querySelector(`[data-entry-list="${field}"]`);
+                        chapterData[field] = field === "tables"
+                            ? collectTables(container)
+                            : collectEntries(container);
+                    });
+                    chapterListFields.forEach(field => {
+                        chapterData[field] = readLines(
+                            card.querySelector(`.chapter-list[data-field="${field}"]`).value
+                        );
+                    });
+
+                    chapterData.image = JSON.parse(
+                        JSON.stringify(initialChapter.image || {})
+                    );
                     if (img) {
                         chapterData.image = {
+                            ...chapterData.image,
                             path: img.src,
                             storage_path: img.dataset.storagePath,
                             prompt: img.dataset.prompt,
-                            alt_text: img.alt,
+                            alt_text: card.querySelector(".chapter-image-alt").value,
                             provider: img.dataset.provider || "",
                         };
                     }
@@ -1236,6 +1802,15 @@ Edit Blog
             currentImage.dataset.prompt = generatedImage.prompt || "";
             currentImage.dataset.provider = generatedImage.provider || "";
             currentImage.alt = generatedImage.alt_text || "";
+            if (currentLoadingButton && currentLoadingButton.classList.contains("regenerate-hero")) {
+                document.getElementById("heroAltText").value = generatedImage.alt_text || "";
+            } else if (currentLoadingButton) {
+                const chapterCard = currentLoadingButton.closest(".chapter-card");
+                const altField = chapterCard && chapterCard.querySelector(".chapter-image-alt");
+                if (altField) {
+                    altField.value = generatedImage.alt_text || "";
+                }
+            }
 
             document.getElementById("imageModal").classList.add("hidden");
             document

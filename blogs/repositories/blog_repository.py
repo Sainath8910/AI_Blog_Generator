@@ -265,9 +265,21 @@ class BlogRepository:
         blog.target_audience = data["target_audience"]
 
         blog.status = data["status"]
-        if "hero" in data:
-
-            blog.hero = data["hero"]
+        for field in (
+            "topic",
+            "blog_type",
+            "length",
+            "keywords",
+            "tags",
+            "hero",
+            "key_takeaways",
+            "faq",
+            "resources",
+            "call_to_action",
+            "conclusion",
+        ):
+            if field in data:
+                setattr(blog, field, data[field])
         blog.save()
 
         # -----------------------------
@@ -288,9 +300,20 @@ class BlogRepository:
 
             chapter.bullet_points = chapter_data["bullet_points"]
 
-            if "image" in chapter_data:
-
-                chapter.image = chapter_data["image"]
+            for field in (
+                "purpose",
+                "numbered_steps",
+                "tips",
+                "warnings",
+                "notes",
+                "examples",
+                "quotes",
+                "code_examples",
+                "tables",
+                "image",
+            ):
+                if field in chapter_data:
+                    setattr(chapter, field, chapter_data[field])
 
             chapter.save()
 
