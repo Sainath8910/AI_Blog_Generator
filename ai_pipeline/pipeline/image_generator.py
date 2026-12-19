@@ -20,7 +20,7 @@ class ImageGenerator:
         provider_callback: Callable[[str], None] | None = None,
     ) -> GeneratedImage:
 
-        image_bytes = self.provider.generate(
+        image_bytes, provider_name, extension, mime_type = self.provider.generate(
             prompt,
             provider_callback=provider_callback,
         )
@@ -33,10 +33,9 @@ class ImageGenerator:
 
             alt_text=alt_text,
 
-            extension=".png",
+            extension=extension,
 
-            mime_type="image/png",
+            mime_type=mime_type,
 
-            provider="pollinations",
-
+            provider=provider_name,
         )

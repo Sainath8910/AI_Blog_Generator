@@ -27,7 +27,8 @@ class GeminiProvider(GoogleProvider, LLMProvider):
 
     @property
     def name(self) -> str:
-        return "Gemini 2.5 Flash"
+        model_name = self.MODEL.removeprefix("gemini-").replace("-", " ").title()
+        return f"Gemini {model_name}"
 
     def generate(
         self,

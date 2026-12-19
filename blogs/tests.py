@@ -60,13 +60,13 @@ class GenerationProgressTests(SimpleTestCase):
             "progress-id",
             self.state,
             "llm_provider",
-            {"model": "Gemini 2.5 Flash"},
+            {"model": "Gemini 3.5 Flash Lite"},
         )
 
-        self.assertEqual(self.state["llm_model"], "Gemini 2.5 Flash")
+        self.assertEqual(self.state["llm_model"], "Gemini 3.5 Flash Lite")
         self.assertEqual(
             self.state["message"],
-            "Gemini 2.5 Flash started your request.",
+            "Gemini 3.5 Flash Lite started your request.",
         )
 
     @patch("blogs.views.threading.Thread")
@@ -112,8 +112,8 @@ class GenerationProgressTests(SimpleTestCase):
         progress.stage = "images"
         progress.percent = 59
         progress.message = "2 of 4 images generated."
-        progress.llm_model = "gemini-2.5-flash"
-        progress.image_model = "Pollinations - FLUX Dev"
+        progress.llm_model = "gemini-3.5-flash-lite"
+        progress.image_model = "Cloudflare Workers AI - FLUX.1 Schnell"
         progress.paragraphs_generated = 8
         progress.images_generated = 2
         progress.images_total = 4
@@ -129,4 +129,4 @@ class GenerationProgressTests(SimpleTestCase):
         self.assertEqual(payload["images_generated"], 2)
         self.assertEqual(payload["images_total"], 4)
         self.assertEqual(payload["percent"], 59)
-        self.assertEqual(payload["llm_model"], "gemini-2.5-flash")
+        self.assertEqual(payload["llm_model"], "gemini-3.5-flash-lite")

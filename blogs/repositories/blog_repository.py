@@ -103,7 +103,7 @@ class BlogRepository:
 
             llm_provider="gemini",
 
-            image_provider="pollinations",
+            image_provider="cloudflare_flux_schnell",
 
         )
 

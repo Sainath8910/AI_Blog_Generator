@@ -11,6 +11,9 @@ class ImageProvider(ABC):
     Abstract base class for all image generation providers.
     """
 
+    extension = ".png"
+    mime_type = "image/png"
+
     @property
     @abstractmethod
     def name(self) -> str:

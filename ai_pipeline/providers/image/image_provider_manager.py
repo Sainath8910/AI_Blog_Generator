@@ -5,30 +5,34 @@ Image Provider Manager.
 import time
 from collections.abc import Callable
 
+from requests import HTTPError
+
 from ai_pipeline.config.settings import (
     IMAGE_PRIMARY_PROVIDER,
     IMAGE_BACKUP_PROVIDERS,
+    IMAGE_WIDTH,
+    IMAGE_HEIGHT,
 )
-
-from ai_pipeline.providers.image.pollinations_provider import PollinationsProvider
-
+from ai_pipeline.providers.image.cloudflare_flux_schnell_provider import (
+    CloudflareFluxSchnellProvider,
+)
+from ai_pipeline.providers.image.ai_horde_provider import (
+    AIHordeProvider,
+)
+from ai_pipeline.providers.image.pollinations_classic_provider import (
+    PollinationsClassicProvider,
+)
 from ai_pipeline.utils.logger import logger
-from ai_pipeline.providers.image.pollinations_flux_dev_provider import PollinationsFluxDevProvider
 
-from ai_pipeline.providers.image.pollinations_turbo_provider import PollinationsTurboProvider
-from ai_pipeline.providers.image.cloudflare_dreamshaper_provider import CloudflareDreamShaperProvider
-from ai_pipeline.providers.image.cloudflare_sdxl_provider import CloudflareSDXLProvider
+
 class ImageProviderManager:
 
     def __init__(self):
 
         self.registry = {
-            "cloudflare_dreamshaper": CloudflareDreamShaperProvider(),
-            "cloudflare_sdxl": CloudflareSDXLProvider(),
-
-            "pollinations": PollinationsProvider(),
-            "pollinations_flux_dev": PollinationsFluxDevProvider(),
-            "pollinations_turbo": PollinationsTurboProvider(),
+            "cloudflare_flux_schnell": CloudflareFluxSchnellProvider(),
+            "pollinations_classic": PollinationsClassicProvider(),
+            "aihorde": AIHordeProvider(),
         }
 
         self.providers = [
@@ -41,12 +45,13 @@ class ImageProviderManager:
     def generate(
         self,
         prompt: str,
-        width: int = 1024,
-        height: int = 1024,
+        width: int = IMAGE_WIDTH,
+        height: int = IMAGE_HEIGHT,
         provider_callback: Callable[[str], None] | None = None,
-    ) -> bytes:
+    ) -> tuple[bytes, str, str, str]:
 
         last_exception = None
+        failures = []
 
         for provider_name in self.providers:
 
@@ -59,14 +64,26 @@ class ImageProviderManager:
             if provider_callback:
                 provider_callback(provider.name)
 
-            for attempt in range(self.max_retries + 1):
+            max_retries = getattr(
+                type(provider),
+                "max_retries",
+                self.max_retries,
+            )
+
+            for attempt in range(max_retries + 1):
 
                 try:
 
-                    return provider.generate(
+                    image_bytes = provider.generate(
                         prompt=prompt,
                         width=width,
                         height=height,
+                    )
+                    return (
+                        image_bytes,
+                        provider_name,
+                        provider.extension,
+                        provider.mime_type,
                     )
 
                 except Exception as e:
@@ -78,8 +95,21 @@ class ImageProviderManager:
                     )
 
                     last_exception = e
+                    failures.append(f"{provider.name}: {e}")
 
-                    if attempt < self.max_retries:
+                    status_code = getattr(
+                        getattr(e, "response", None),
+                        "status_code",
+                        None,
+                    )
+                    if (
+                        isinstance(e, HTTPError)
+                        and status_code is not None
+                        and 400 <= status_code < 500
+                    ):
+                        break
+
+                    if attempt < max_retries:
 
                         wait = 2 ** attempt
 
@@ -93,5 +123,5 @@ class ImageProviderManager:
             logger.info("Switching provider...")
 
         raise RuntimeError(
-            f"All image providers failed.\n\n{last_exception}"
-        )
+            "All image providers failed:\n" + "\n".join(failures)
+        ) from last_exception

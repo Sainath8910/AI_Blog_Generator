@@ -27,9 +27,11 @@ OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
 HUGGINGFACE_API_KEY = os.getenv("HUGGINGFACE_API_KEY")
 
-TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
-CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
 CLOUDFLARE_API_TOKEN = os.getenv("CLOUDFLARE_API_TOKEN")
+CLOUDFLARE_ACCOUNT_ID = os.getenv("CLOUDFLARE_ACCOUNT_ID")
+
+TAVILY_API_KEY = os.getenv("TAVILY_API_KEY")
+AI_HORDE_API_KEY = os.getenv("AI_HORDE_API_KEY")
 # ==========================================================
 # Supabase
 # ==========================================================
@@ -58,14 +60,14 @@ BACKUP_LLMS = [
     "openrouter_deepseek",
     "openrouter_qwen",
     "gemini_flash_lite",
-    "gemini_20_flash",
+    "gemini_36_flash",
     "openrouter",
     "openrouter_llama33",
 ]
 
 CONTENT_MODEL = os.getenv(
     "CONTENT_MODEL",
-    "gemini-2.5-flash"
+    "gemini-3.5-flash-lite"
 )
 
 TEMPERATURE = float(
@@ -84,26 +86,18 @@ MAX_OUTPUT_TOKENS = int(
 # Image Generation
 # ==========================================================
 
-IMAGE_PRIMARY_PROVIDER = "pollinations_flux_dev"
+IMAGE_PRIMARY_PROVIDER = "cloudflare_flux_schnell"
 
 IMAGE_BACKUP_PROVIDERS = [
-    
-    "pollinations",
-    "pollinations_turbo",
-    "cloudflare_sdxl",
-    "cloudflare_dreamshaper",
+    "pollinations_classic",
+    "aihorde",
 ]
 
-IMAGE_MODEL = os.getenv(
-    "IMAGE_MODEL",
-    "black-forest-labs/FLUX.1-schnell"
-)
+IMAGE_WIDTH = 512
 
-IMAGE_WIDTH = 1024
+IMAGE_HEIGHT = 320
 
-IMAGE_HEIGHT = 1024
-
-IMAGE_TIMEOUT = 180
+IMAGE_TIMEOUT = 90
 
 IMAGE_EXTENSION = ".png"
 

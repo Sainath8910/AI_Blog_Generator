@@ -151,7 +151,7 @@ class Blog(models.Model):
 
     image_provider = models.CharField(
         max_length=50,
-        default="pollinations"
+        default="cloudflare_flux_schnell"
     )
 
     generation_time = models.FloatField(

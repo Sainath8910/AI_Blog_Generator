@@ -172,7 +172,7 @@ Edit Blog
             </div>
 
             <button type="button"
-                class="inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium">
+                class="regenerate-hero inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-teal-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium">
 
                 <i data-lucide="image" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Hero Image
 
@@ -182,13 +182,15 @@ Edit Blog
 
         {% if blog.hero.image.path %}
 
-        <img class="hero-image" src="{{ blog.hero.image.path }}" data-storage-path="{{ blog.hero.image.storage_path }}"
-            data-prompt="{{ blog.hero.image.prompt }}" alt="{{ blog.hero.image.alt_text }}"
-            class="rounded-xl w-full border">
+        <img class="hero-image block mx-auto max-h-[60vh] max-w-full rounded-xl border object-contain sm:max-h-[480px]"
+            src="{{ blog.hero.image.path }}"
+            data-storage-path="{{ blog.hero.image.storage_path }}"
+            data-prompt="{{ blog.hero.image.prompt }}" data-provider="{{ blog.hero.image.provider }}"
+            alt="{{ blog.hero.image.alt_text }}">
 
         {% else %}
 
-        <div class="border-2 border-dashed rounded-xl py-20 text-center text-slate-500">
+        <div class="hero-image-placeholder border-2 border-dashed rounded-xl py-20 text-center text-slate-500">
 
             No Hero Image
 
@@ -226,7 +228,7 @@ Edit Blog
                 </div>
 
                 <button type="button"
-                    class="inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium"
+                    class="regenerate-chapter inline-flex w-full items-center justify-center sm:w-auto bg-gradient-to-r from-fuchsia-600 to-purple-600 hover:from-fuchsia-700 hover:to-purple-700 text-white px-6 py-2.5 rounded-2xl shadow-lg hover:shadow-purple-500/25 hover:-translate-y-0.5 transition-all duration-300 font-medium"
                     data-chapter="{{ chapter.id }}">
 
                     <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> Regenerate Chapter
@@ -243,9 +245,11 @@ Edit Blog
 
             <div class="mb-8">
 
-                <img class="chapter-image" src="{{ chapter.image.path }}"
+                <img class="chapter-image block mx-auto max-h-[50vh] max-w-full rounded-xl border object-contain sm:max-h-[360px]"
+                    src="{{ chapter.image.path }}"
                     data-storage-path="{{ chapter.image.storage_path }}" data-prompt="{{ chapter.image.prompt }}"
-                    alt="{{ chapter.image.alt_text }}" class="rounded-xl border w-full">
+                    data-provider="{{ chapter.image.provider }}"
+                    alt="{{ chapter.image.alt_text }}">
 
                 <div class="mt-4">
 
@@ -408,7 +412,8 @@ Edit Blog
 
                     </div>
 
-                    <img id="previewImage" class="hidden w-full max-h-[70vh] object-contain rounded-xl border">
+                    <img id="previewImage"
+                        class="hidden block mx-auto max-h-[60vh] max-w-full object-contain rounded-xl border">
 
                 </div>
 
@@ -441,11 +446,14 @@ Edit Blog
                 Preview Chapter
             </h2>
 
-            <input id="newChapterTitle" class="w-full border rounded-lg p-3 mb-4">
+            <input id="newChapterTitle"
+                class="w-full border border-slate-200 dark:border-slate-700 rounded-lg p-3 mb-4 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
 
-            <textarea id="newChapterParagraphs" class="w-full h-72 border rounded-lg p-3 mb-4"></textarea>
+            <textarea id="newChapterParagraphs"
+                class="w-full h-72 border border-slate-200 dark:border-slate-700 rounded-lg p-3 mb-4 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100"></textarea>
 
-            <textarea id="newChapterBullets" class="w-full h-40 border rounded-lg p-3"></textarea>
+            <textarea id="newChapterBullets"
+                class="w-full h-40 border border-slate-200 dark:border-slate-700 rounded-lg p-3 bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100"></textarea>
 
             <div class="flex flex-col-reverse gap-3 mt-6 sm:flex-row sm:justify-end">
 
@@ -472,11 +480,11 @@ Edit Blog
 
     <div id="regenerateBlogModal" class="fixed inset-0 bg-black/50 hidden z-50 flex items-center justify-center p-3 sm:p-6">
 
-        <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 shadow-xl sm:p-6">
+        <div class="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white p-5 text-slate-900 shadow-xl dark:border dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 sm:p-6">
 
             <div class="flex items-center gap-3 mb-4">
 
-                <div class="w-12 h-12 rounded-full bg-purple-100 flex items-center justify-center text-2xl">
+                <div class="w-12 h-12 rounded-full bg-purple-100 text-purple-700 dark:bg-purple-900/40 dark:text-purple-300 flex items-center justify-center text-2xl">
                     <i data-lucide="sparkles" class="w-5 h-5 inline-block -mt-1 mr-1"></i> 
                 </div>
 
@@ -486,7 +494,7 @@ Edit Blog
                         Regenerate Entire Blog
                     </h2>
 
-                    <p class="text-slate-500 text-sm">
+                    <p class="text-slate-500 dark:text-slate-300 text-sm">
                         Replace the current blog with a newly generated version.
                     </p>
 
@@ -494,9 +502,9 @@ Edit Blog
 
             </div>
 
-            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6">
+            <div class="bg-amber-50 border border-amber-200 dark:bg-amber-950/40 dark:border-amber-800 rounded-xl p-4 mb-6">
 
-                <p class="text-sm text-amber-800">
+                <p class="text-sm text-amber-800 dark:text-amber-200">
 
                     <strong>Warning:</strong>
 
@@ -504,7 +512,7 @@ Edit Blog
 
                 </p>
 
-                <ul class="mt-2 text-sm text-amber-800 list-disc list-inside">
+                <ul class="mt-2 text-sm text-amber-800 dark:text-amber-200 list-disc list-inside">
 
                     <li>Hero section</li>
 
@@ -524,7 +532,7 @@ Edit Blog
 
                 </ul>
 
-                <p class="mt-3 text-sm font-medium text-red-600">
+                <p class="mt-3 text-sm font-medium text-red-600 dark:text-red-300">
 
                     This action cannot be undone.
 
@@ -534,7 +542,7 @@ Edit Blog
 
             <div class="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
 
-                <button id="cancelRegenerateBlog" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
+                <button id="cancelRegenerateBlog" class="px-6 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors font-medium">
 
                     Cancel
 
@@ -691,23 +699,17 @@ Edit Blog
             // Hero image
             const heroImg = document.querySelector(".hero-image");
 
-            blog.hero = {
-
-                image: {
-
-                    path: heroImg.src,
-
-                    storage_path: heroImg.dataset.storagePath,
-
-                    prompt: heroImg.dataset.prompt,
-
-                    alt_text: heroImg.alt,
-
-                    provider: "pollinations",
-
-                }
-
-            };
+            if (heroImg) {
+                blog.hero = {
+                    image: {
+                        path: heroImg.src,
+                        storage_path: heroImg.dataset.storagePath,
+                        prompt: heroImg.dataset.prompt,
+                        alt_text: heroImg.alt,
+                        provider: heroImg.dataset.provider || "",
+                    }
+                };
+            }
 
             document
                 .querySelectorAll(".chapter-card")
@@ -743,31 +745,22 @@ Edit Blog
 
                     const img = card.querySelector(".chapter-image");
 
-                    blog.chapters.push({
-
+                    const chapterData = {
                         id: chapterId,
-
                         title,
-
                         paragraphs,
-
                         bullet_points: bullets,
-
-                        image: {
-
+                    };
+                    if (img) {
+                        chapterData.image = {
                             path: img.src,
-
                             storage_path: img.dataset.storagePath,
-
                             prompt: img.dataset.prompt,
-
                             alt_text: img.alt,
-
-                            provider: "pollinations",
-
-                        }
-
-                    });
+                            provider: img.dataset.provider || "",
+                        };
+                    }
+                    blog.chapters.push(chapterData);
 
                 });
 
@@ -938,7 +931,15 @@ Edit Blog
 
                 })
 
-                    .then(r => r.json())
+                    .then(async response => {
+                        const data = await response.json();
+                        if (!response.ok || !data.success || !data.image) {
+                            throw new Error(
+                                data.message || "Failed to regenerate image."
+                            );
+                        }
+                        return data;
+                    })
 
                     .then(data => {
 
@@ -970,10 +971,7 @@ Edit Blog
 
                         currentLoadingButton = null;
 
-                        showToast(
-                            "Failed to regenerate hero image.",
-                            false
-                        );
+                        showToast(err.message || "Failed to regenerate hero image.", false);
 
                     });
 
@@ -1161,7 +1159,15 @@ Edit Blog
 
                     })
 
-                        .then(r => r.json())
+                        .then(async response => {
+                            const data = await response.json();
+                            if (!response.ok || !data.success || !data.image) {
+                                throw new Error(
+                                    data.message || "Failed to regenerate image."
+                                );
+                            }
+                            return data;
+                        })
 
                         .then(data => {
 
@@ -1193,10 +1199,7 @@ Edit Blog
 
                             currentLoadingButton = null;
 
-                            showToast(
-                                "Failed to regenerate image.",
-                                false
-                            );
+                            showToast(err.message || "Failed to regenerate image.", false);
 
                         });
 
@@ -1205,10 +1208,34 @@ Edit Blog
             });
         document.getElementById("acceptImage").onclick = function () {
 
-            console.log(currentImage);
-            console.log(generatedImage);
+            if (!generatedImage) {
+                showToast("No generated image to accept.", false);
+                return;
+            }
+
+            if (!currentImage && currentLoadingButton &&
+                currentLoadingButton.classList.contains("regenerate-hero")) {
+                const placeholder = document.querySelector(
+                    ".hero-image-placeholder"
+                );
+                if (placeholder) {
+                    currentImage = document.createElement("img");
+                    currentImage.className =
+                        "hero-image block mx-auto max-h-[60vh] max-w-full rounded-xl border object-contain sm:max-h-[480px]";
+                    placeholder.replaceWith(currentImage);
+                }
+            }
+
+            if (!currentImage) {
+                showToast("Could not find the image to replace.", false);
+                return;
+            }
 
             currentImage.src = generatedImage.path;
+            currentImage.dataset.storagePath = generatedImage.storage_path || "";
+            currentImage.dataset.prompt = generatedImage.prompt || "";
+            currentImage.dataset.provider = generatedImage.provider || "";
+            currentImage.alt = generatedImage.alt_text || "";
 
             document.getElementById("imageModal").classList.add("hidden");
             document
@@ -1273,7 +1300,14 @@ Edit Blog
 
                             console.error(error);
 
-                            showToast("Failed to regenerate paragraph", false);
+                            stopLoading(button);
+                            if (currentLoadingButton === button) {
+                                currentLoadingButton = null;
+                            }
+                            showToast(
+                                error.message || "Failed to regenerate paragraph.",
+                                false
+                            );
 
                         })
                     /*.finally(() => {
@@ -1292,6 +1326,9 @@ Edit Blog
             document
                 .getElementById("paragraphModal")
                 .classList.add("hidden");
+
+            stopLoading(currentLoadingButton);
+            currentLoadingButton = null;
 
         };
 
@@ -1357,10 +1394,10 @@ Edit Blog
                     card.querySelectorAll(".chapter-paragraph")
                         .forEach(p => paragraphs.push(p.value));
 
-                    const bullets = card.querySelector(".chapter-bullets")
-                        .value
-                        .split("\n")
-                        .filter(Boolean);
+                    const bulletArea = card.querySelector(".chapter-bullets");
+                    const bullets = bulletArea
+                    ? bulletArea.value.split("\n").filter(Boolean)
+                    : [];
 
                     setLoading(
                         this,
@@ -1410,12 +1447,15 @@ Edit Blog
                                 .classList.remove("hidden");
 
                         })
-                    /*
-                    .finally(()=>{
-                    
-                    stopLoading(btn);
-                    
-                    });*/
+                            .catch(error => {
+                                console.error(error);
+                                stopLoading(currentLoadingButton);
+                                currentLoadingButton = null;
+                                showToast(
+                                    error.message || "Failed to regenerate chapter.",
+                                    false
+                                );
+                            });
 
                 });
 
@@ -1435,8 +1475,10 @@ Edit Blog
 
             });
 
-            currentChapter.querySelector(".chapter-bullets").value =
-                generatedChapter.bullet_points.join("\n");
+            const bulletArea = currentChapter.querySelector(".chapter-bullets");
+            if (bulletArea) {
+                bulletArea.value = generatedChapter.bullet_points.join("\n");
+            }
 
             document
                 .getElementById("chapterModal")
