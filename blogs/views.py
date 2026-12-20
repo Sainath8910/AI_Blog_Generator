@@ -1,5 +1,6 @@
 import logging
 import threading
+import uuid
 from datetime import timedelta
 
 from django.db import close_old_connections
@@ -8,7 +9,7 @@ from django.urls import reverse
 from django.views import View
 from blogs.repositories.blog_repository import BlogRepository
 from ai_pipeline.models.blog_request import BlogRequest
-from blogs.models import Blog, GenerationProgress
+from blogs.models import Blog, GenerationProgress, Notification
 from .forms import BlogGenerationForm
 from .services.blog_service import BlogService
 from django.views.generic import TemplateView
@@ -122,7 +123,35 @@ def _update_generation_progress(progress_id, state, event, details):
         raise RuntimeError("Generation progress record could not be updated.")
 
 
-def _run_blog_generation(progress_id, blog_request):
+def _get_notification_session_key(request, create=False):
+    session_key = request.session.session_key
+    if session_key is None and create:
+        request.session.create()
+        session_key = request.session.session_key
+    return session_key
+
+
+def _create_generation_notification(session_key, blog=None):
+    if blog is None:
+        Notification.objects.create(
+            session_key=session_key,
+            notification_type="generation_failure",
+            title="Blog generation failed",
+            message=GENERATION_FAILURE_MESSAGE,
+            url=reverse("blogs:generate"),
+        )
+        return
+
+    Notification.objects.create(
+        session_key=session_key,
+        notification_type="generation_success",
+        title="Your blog is ready",
+        message=f"{blog.title[:180]} is ready to read.",
+        url=reverse("blogs:detail", args=[blog.pk]),
+    )
+
+
+def _run_blog_generation(progress_id, blog_request, session_key):
     close_old_connections()
     state = {
         "status": "running",
@@ -148,6 +177,10 @@ def _run_blog_generation(progress_id, blog_request):
                 details,
             ),
         )
+        try:
+            _create_generation_notification(session_key, blog=blog)
+        except Exception:
+            logger.exception("Could not save blog generation notification.")
         _update_generation_progress(
             progress_id,
             state,
@@ -157,16 +190,90 @@ def _run_blog_generation(progress_id, blog_request):
     except Exception:
         logger.exception("Blog generation failed.")
         try:
-            _update_generation_progress(
-                progress_id,
-                state,
-                "failed",
-                {"error": error},
-            )
+            _create_generation_notification(session_key)
+        except Exception:
+            logger.exception("Could not save blog generation failure notification.")
+        try:
+            _update_generation_progress(progress_id, state, "failed", {})
         except Exception:
             logger.exception("Could not save blog generation failure progress.")
     finally:
         close_old_connections()
+
+
+def _notification_queryset(request, create_session=False):
+        session_key = _get_notification_session_key(request, create=create_session)
+        if session_key is None:
+            return None
+        return Notification.objects.filter(session_key=session_key)
+
+
+@require_GET
+def notifications(request):
+        owner_notifications = _notification_queryset(request, create_session=True)
+        unread_count = owner_notifications.filter(read_at__isnull=True).count()
+        recent = owner_notifications[:10]
+        return JsonResponse(
+            {
+                "unread_count": unread_count,
+                "notifications": [
+                    {
+                        "id": str(item.pk),
+                        "notification_type": item.notification_type,
+                        "title": item.title,
+                        "message": item.message,
+                        "url": item.url,
+                        "created_at": item.created_at.isoformat(),
+                        "is_read": item.read_at is not None,
+                    }
+                    for item in recent
+                ],
+            }
+        )
+
+
+@require_POST
+def notification_actions(request):
+        owner_notifications = _notification_queryset(request, create_session=True)
+        try:
+            data = json.loads(request.body)
+        except (json.JSONDecodeError, UnicodeDecodeError):
+            return JsonResponse({"error": "Invalid JSON request."}, status=400)
+        if not isinstance(data, dict):
+            return JsonResponse({"error": "Invalid notification action."}, status=400)
+
+        if data.get("mark_all") is True:
+            owner_notifications.filter(read_at__isnull=True).update(
+                read_at=timezone.now(),
+            )
+        else:
+            try:
+                notification_id = uuid.UUID(data["id"])
+            except (KeyError, TypeError, ValueError):
+                return JsonResponse(
+                    {"error": "A valid notification ID is required."},
+                    status=400,
+                )
+            notification = owner_notifications.filter(pk=notification_id).first()
+            if notification is None:
+                return JsonResponse(
+                    {"error": "Notification not found."},
+                    status=404,
+                )
+            if notification.read_at is None:
+                owner_notifications.filter(
+                    pk=notification_id,
+                    read_at__isnull=True,
+                ).update(read_at=timezone.now())
+
+        return JsonResponse(
+            {
+                "success": True,
+                "unread_count": owner_notifications.filter(
+                    read_at__isnull=True,
+                ).count(),
+            }
+        )
 
 
 def _get_page_window(page_obj):
@@ -230,13 +337,19 @@ class GenerateBlogView(TemplateView):
             GenerationProgress.objects.filter(
                 updated_at__lt=timezone.now() - timedelta(days=1),
             ).delete()
-            progress = GenerationProgress.objects.create()
+            session_key = _get_notification_session_key(
+                request,
+                create=True,
+            )
+            progress = GenerationProgress.objects.create(
+                session_key=session_key,
+            )
 
             if is_ajax:
                 # Keep the request available for progress polling while generation runs.
                 worker = threading.Thread(
                     target=_run_blog_generation,
-                    args=(progress.pk, request_model),
+                    args=(progress.pk, request_model, session_key),
                     daemon=True,
                 )
                 try:
@@ -259,7 +372,7 @@ class GenerateBlogView(TemplateView):
                     status=202,
                 )
 
-            _run_blog_generation(progress.pk, request_model)
+            _run_blog_generation(progress.pk, request_model, session_key)
             progress.refresh_from_db()
             if progress.status != "completed":
                 raise RuntimeError(progress.message)
@@ -291,8 +404,18 @@ class GenerateBlogView(TemplateView):
 
 @require_GET
 def generation_progress(request, generation_id):
+    session_key = _get_notification_session_key(request)
+    if session_key is None:
+        return JsonResponse(
+            {"error": "Generation progress not found."},
+            status=404,
+        )
+
     try:
-        progress = GenerationProgress.objects.get(pk=generation_id)
+        progress = GenerationProgress.objects.get(
+            pk=generation_id,
+            session_key=session_key,
+        )
     except GenerationProgress.DoesNotExist:
         return JsonResponse(
             {"error": "Generation progress not found."},

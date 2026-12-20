@@ -4,6 +4,8 @@ from .views import (
     GenerateBlogView,
     DashboardView,
     generation_progress,
+    notifications,
+    notification_actions,
     blog_detail,
     my_blogs,
     edit_blog,
@@ -31,6 +33,12 @@ urlpatterns = [
     ),
 
     path("my/", my_blogs, name="my_blogs"),
+    path("notifications/", notifications, name="notifications"),
+    path(
+        "notifications/actions/",
+        notification_actions,
+        name="notification_actions",
+    ),
     path("deleted/", deleted_blogs, name="deleted_blogs"),
 
     path("regenerate/paragraph/", regenerate_paragraph, name="regenerate_paragraph"),

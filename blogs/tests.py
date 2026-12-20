@@ -1,17 +1,20 @@
 import json
 import uuid
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 from django.core.paginator import Paginator
+from django.test import Client
 from django.test import SimpleTestCase
 from django.test import RequestFactory
 from django.test import TestCase
 from django.urls import reverse
-from blogs.models import Blog, BlogChapter
+from blogs.models import Blog, BlogChapter, GenerationProgress, Notification
 
 from blogs.views import (
     GENERATION_FAILURE_MESSAGE,
     GenerateBlogView,
+    _create_generation_notification,
     _get_page_window,
     _update_generation_progress,
     generation_progress,
@@ -110,15 +113,15 @@ class GenerationProgressTests(SimpleTestCase):
             },
             HTTP_X_REQUESTED_WITH="XMLHttpRequest",
         )
+        request.session = Mock()
+        request.session.session_key = "generation-session"
 
         response = GenerateBlogView.as_view()(request)
 
         self.assertEqual(response.status_code, 202)
         self.assertEqual(
             json.loads(response.content),
-            {
-                "progress_url": f"/blogs/generate/progress/{progress_id}/",
-            },
+            {"progress_url": f"/blogs/generate/progress/{progress_id}/"},
         )
         _filter_progress.assert_called_once()
         thread.return_value.start.assert_called_once()
@@ -138,16 +141,105 @@ class GenerationProgressTests(SimpleTestCase):
         progress.images_saved = 0
         progress.redirect_url = ""
 
-        response = generation_progress(
-            RequestFactory().get("/blogs/generate/progress/"),
-            uuid.uuid4(),
-        )
+        request = RequestFactory().get("/blogs/generate/progress/")
+        request.session = SimpleNamespace(session_key="generation-session")
+        generation_id = uuid.uuid4()
+        response = generation_progress(request, generation_id)
 
         payload = json.loads(response.content)
+        get_progress.assert_called_once_with(
+            pk=generation_id,
+            session_key="generation-session",
+        )
         self.assertEqual(payload["images_generated"], 2)
         self.assertEqual(payload["images_total"], 4)
         self.assertEqual(payload["percent"], 59)
         self.assertEqual(payload["llm_model"], "gemini-3.5-flash-lite")
+
+
+class NotificationSessionTests(TestCase):
+    def test_notifications_are_isolated_to_the_browser_session(self):
+        response = self.client.get(reverse("blogs:notifications"))
+        self.assertEqual(response.status_code, 200)
+        session_key = self.client.session.session_key
+        own_notification = Notification.objects.create(
+            session_key=session_key,
+            notification_type="generation_success",
+            title="Your blog is ready",
+            message="A blog is ready to read.",
+            url="/blogs/1/",
+        )
+        other_client = Client()
+
+        own_response = self.client.get(reverse("blogs:notifications"))
+        other_response = other_client.get(reverse("blogs:notifications"))
+
+        self.assertEqual(own_response.json()["unread_count"], 1)
+        self.assertEqual(
+            [item["id"] for item in own_response.json()["notifications"]],
+            [str(own_notification.pk)],
+        )
+        self.assertEqual(other_response.json()["unread_count"], 0)
+        self.assertEqual(other_response.json()["notifications"], [])
+
+    def test_notification_actions_mark_read_within_the_same_session(self):
+        self.client.get(reverse("blogs:notifications"))
+        notification = Notification.objects.create(
+            session_key=self.client.session.session_key,
+            notification_type="generation_failure",
+            title="Blog generation failed",
+            message="Please try again.",
+            url="/blogs/generate/",
+        )
+
+        response = self.client.post(
+            reverse("blogs:notification_actions"),
+            data=json.dumps({"id": str(notification.pk)}),
+            content_type="application/json",
+        )
+
+        self.assertEqual(response.status_code, 200)
+        notification.refresh_from_db()
+        self.assertIsNotNone(notification.read_at)
+
+    def test_generation_notifications_are_saved_to_the_generating_session(self):
+        blog = Blog.objects.create(
+            topic="Completed topic",
+            title="Completed blog",
+            slug="completed-blog-notification",
+            description="Completed content",
+            category="Test",
+            hero={},
+            conclusion={},
+        )
+
+        _create_generation_notification("generation-session", blog=blog)
+        _create_generation_notification("failed-session")
+
+        success = Notification.objects.get(
+            session_key="generation-session",
+            notification_type="generation_success",
+        )
+        failure = Notification.objects.get(
+            session_key="failed-session",
+            notification_type="generation_failure",
+        )
+        self.assertEqual(success.url, reverse("blogs:detail", args=[blog.pk]))
+        self.assertEqual(failure.message, GENERATION_FAILURE_MESSAGE)
+
+    def test_generation_progress_is_scoped_to_the_browser_session(self):
+        self.client.get(reverse("blogs:notifications"))
+        progress = GenerationProgress.objects.create(
+            session_key=self.client.session.session_key,
+        )
+        progress_url = reverse(
+            "blogs:generation_progress",
+            args=[progress.pk],
+        )
+        other_client = Client()
+
+        self.assertEqual(self.client.get(progress_url).status_code, 200)
+        self.assertEqual(other_client.get(progress_url).status_code, 404)
 
 
 class BlogRichContentEditTests(TestCase):

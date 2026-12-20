@@ -228,6 +228,12 @@ class GenerationProgress(models.Model):
         default=uuid.uuid4,
         editable=False,
     )
+    session_key = models.CharField(
+        max_length=40,
+        blank=True,
+        db_index=True,
+        default="",
+    )
     status = models.CharField(
         max_length=20,
         choices=STATUS_CHOICES,
@@ -248,6 +254,29 @@ class GenerationProgress(models.Model):
     images_saved = models.PositiveIntegerField(default=0)
     redirect_url = models.CharField(max_length=500, blank=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+
+class Notification(models.Model):
+    TYPE_CHOICES = [
+        ("generation_success", "Generation completed"),
+        ("generation_failure", "Generation failed"),
+    ]
+
+    id = models.UUIDField(
+        primary_key=True,
+        default=uuid.uuid4,
+        editable=False,
+    )
+    session_key = models.CharField(max_length=40, db_index=True)
+    notification_type = models.CharField(max_length=32, choices=TYPE_CHOICES)
+    title = models.CharField(max_length=120)
+    message = models.CharField(max_length=255)
+    url = models.CharField(max_length=500)
+    created_at = models.DateTimeField(auto_now_add=True)
+    read_at = models.DateTimeField(null=True, blank=True)
+
+    class Meta:
+        ordering = ["-created_at"]
 
 
 class BlogChapter(models.Model):
