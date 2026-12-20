@@ -202,78 +202,78 @@ def _run_blog_generation(progress_id, blog_request, session_key):
 
 
 def _notification_queryset(request, create_session=False):
-        session_key = _get_notification_session_key(request, create=create_session)
-        if session_key is None:
-            return None
-        return Notification.objects.filter(session_key=session_key)
+    session_key = _get_notification_session_key(request, create=create_session)
+    if session_key is None:
+        return None
+    return Notification.objects.filter(session_key=session_key)
 
 
 @require_GET
 def notifications(request):
-        owner_notifications = _notification_queryset(request, create_session=True)
-        unread_count = owner_notifications.filter(read_at__isnull=True).count()
-        recent = owner_notifications[:10]
-        return JsonResponse(
-            {
-                "unread_count": unread_count,
-                "notifications": [
-                    {
-                        "id": str(item.pk),
-                        "notification_type": item.notification_type,
-                        "title": item.title,
-                        "message": item.message,
-                        "url": item.url,
-                        "created_at": item.created_at.isoformat(),
-                        "is_read": item.read_at is not None,
-                    }
-                    for item in recent
-                ],
-            }
-        )
+    owner_notifications = _notification_queryset(request, create_session=True)
+    unread_count = owner_notifications.filter(read_at__isnull=True).count()
+    recent = owner_notifications[:10]
+    return JsonResponse(
+        {
+            "unread_count": unread_count,
+            "notifications": [
+                {
+                    "id": str(item.pk),
+                    "notification_type": item.notification_type,
+                    "title": item.title,
+                    "message": item.message,
+                    "url": item.url,
+                    "created_at": item.created_at.isoformat(),
+                    "is_read": item.read_at is not None,
+                }
+                for item in recent
+            ],
+        }
+    )
 
 
 @require_POST
 def notification_actions(request):
-        owner_notifications = _notification_queryset(request, create_session=True)
-        try:
-            data = json.loads(request.body)
-        except (json.JSONDecodeError, UnicodeDecodeError):
-            return JsonResponse({"error": "Invalid JSON request."}, status=400)
-        if not isinstance(data, dict):
-            return JsonResponse({"error": "Invalid notification action."}, status=400)
+    owner_notifications = _notification_queryset(request, create_session=True)
+    try:
+        data = json.loads(request.body)
+    except (json.JSONDecodeError, UnicodeDecodeError):
+        return JsonResponse({"error": "Invalid JSON request."}, status=400)
+    if not isinstance(data, dict):
+        return JsonResponse({"error": "Invalid notification action."}, status=400)
 
-        if data.get("mark_all") is True:
-            owner_notifications.filter(read_at__isnull=True).update(
-                read_at=timezone.now(),
-            )
-        else:
-            try:
-                notification_id = uuid.UUID(data["id"])
-            except (KeyError, TypeError, ValueError):
-                return JsonResponse(
-                    {"error": "A valid notification ID is required."},
-                    status=400,
-                )
-            notification = owner_notifications.filter(pk=notification_id).first()
-            if notification is None:
-                return JsonResponse(
-                    {"error": "Notification not found."},
-                    status=404,
-                )
-            if notification.read_at is None:
-                owner_notifications.filter(
-                    pk=notification_id,
-                    read_at__isnull=True,
-                ).update(read_at=timezone.now())
-
-        return JsonResponse(
-            {
-                "success": True,
-                "unread_count": owner_notifications.filter(
-                    read_at__isnull=True,
-                ).count(),
-            }
+    if data.get("mark_all") is True:
+        owner_notifications.filter(read_at__isnull=True).update(
+            read_at=timezone.now(),
         )
+    else:
+        try:
+            notification_id = uuid.UUID(data["id"])
+        except (KeyError, TypeError, ValueError):
+            return JsonResponse(
+                {"error": "A valid notification ID is required."},
+                status=400,
+            )
+        notification = owner_notifications.filter(pk=notification_id).first()
+        if notification is None:
+            return JsonResponse(
+                {"error": "Notification not found."},
+                status=404,
+            )
+        if notification.read_at is None:
+            owner_notifications.filter(
+                pk=notification_id,
+                read_at__isnull=True,
+            ).update(read_at=timezone.now())
+
+    return JsonResponse(
+        {
+            "success": True,
+            "unread_count": owner_notifications.filter(
+                read_at__isnull=True,
+            ).count(),
+        }
+    )
 
 
 def _get_page_window(page_obj):

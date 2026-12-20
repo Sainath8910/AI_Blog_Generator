@@ -1,5 +1,7 @@
 # 🤖 AI Blog Generator
 
+**Live application:** [https://ai-blog-generator-k8ph.onrender.com](https://ai-blog-generator-k8ph.onrender.com)
+
 A full-stack web application that leverages artificial intelligence to generate, manage, and publish blog content. Built with Django backend and modern web technologies, this application provides a seamless platform for AI-powered content creation.
 
 ---

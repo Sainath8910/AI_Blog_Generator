@@ -191,7 +191,17 @@ class NotificationSessionTests(TestCase):
             message="Please try again.",
             url="/blogs/generate/",
         )
+        other_client = Client()
+        other_client.get(reverse("blogs:notifications"))
+        foreign_response = other_client.post(
+            reverse("blogs:notification_actions"),
+            data=json.dumps({"id": str(notification.pk)}),
+            content_type="application/json",
+        )
 
+        self.assertEqual(foreign_response.status_code, 404)
+        notification.refresh_from_db()
+        self.assertIsNone(notification.read_at)
         response = self.client.post(
             reverse("blogs:notification_actions"),
             data=json.dumps({"id": str(notification.pk)}),
